@@ -12,6 +12,7 @@ import dev.worldgen.tectonic.registry.TectonicRegistrations;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunctions;
+import net.minecraft.world.level.levelgen.densityfunction.DistanceMetric;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -57,7 +58,7 @@ public class Tectonic {
 					DensityFunctions.cache(
 						LithostitchedDensityFunctions.cellular2d(
 							condition.get().value(), 1, 1, 16384,
-							gridSize, jitter, ReturnType.DISTANCE_1, 896234
+							gridSize, DistanceMetric.EUCLIDEAN, jitter, ReturnType.DISTANCE_1, 896234
 						)
 					)
 				)
@@ -69,7 +70,7 @@ public class Tectonic {
 				    rawCenterValue.get(),
 				    LithostitchedDensityFunctions.cellular2d(
 					    condition.get().value(), 1, 1, -64,
-						gridSize, jitter, ReturnType.CELL_VALUE, 896234
+						gridSize, DistanceMetric.EUCLIDEAN, jitter, ReturnType.CELL_VALUE, 896234
 				    )
 			    )
 		    );

@@ -6,10 +6,9 @@ import json
 
 
 MOD_ID = "tectonic"
-MOD_VERSION = "3.1.0+beta2"
+MOD_VERSION = "3.1.0+beta3"
 CHANGELOG = """
-- Added a config option for the average distance between islands (in blocks). Default is 1536 (up from the previous hardcoded value of 1024).
-- Ores now spawn in Volcano biomes.
+- Fix crashing with the newest Lithostitched release.
 """
 UPLOAD_VERSIONS = [
     ("fabric", "26.3"),

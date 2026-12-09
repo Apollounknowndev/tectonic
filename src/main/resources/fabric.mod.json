@@ -30,7 +30,7 @@
     "fabricloader": ">=0.17",
     "minecraft": "${minecraft}",
     "apollib": ">=1.1.6",
-    "lithostitched": ">=2.0.6"
+    "lithostitched": ">=2.0.7"
   },
   "breaks": {
     "terralith": "*"

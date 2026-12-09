@@ -26,7 +26,7 @@ side = "BOTH"
 [[dependencies.${id}]]
 modId = "lithostitched"
 type = "required"
-versionRange = "[2.0.6,)"
+versionRange = "[2.0.7,)"
 ordering = "NONE"
 side = "BOTH"
 

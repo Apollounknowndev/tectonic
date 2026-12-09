@@ -4,66 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e6fc932f-5978-4149-85c7-92e2286193c4" name="Changes" comment="First beta for island update :tada:">
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/tags/block/volcano_surface.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/density_function/noise/island/raw_center_value.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_andesite.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_coal.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_coal_buried.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_copper_large.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_copper_small.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_diamond_buried.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_diamond_large.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_diamond_medium.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_diamond_small.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_diorite.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_dirt.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_gold.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_gold_buried.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_granite.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_gravel.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_iron.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_iron_small.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_lapis.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_lapis_buried.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_redstone.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano/ore_tuff.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_andesite_lower.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_andesite_upper.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_coal_lower.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_coal_upper.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_copper.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_copper_large.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_diamond.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_diamond_buried.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_diamond_large.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_diamond_medium.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_diorite_lower.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_diorite_upper.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_dirt.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_gold.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_gold_lower.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_granite_lower.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_granite_upper.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_gravel.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_iron_middle.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_iron_small.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_iron_upper.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_lapis.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_lapis_buried.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_redstone.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_redstone_lower.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/placed_feature/volcano/ore_tuff.json" afterDir="false" />
+    <list default="true" id="e6fc932f-5978-4149-85c7-92e2286193c4" name="Changes" comment="Add ores under volcanoes, island distance config option">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LICENSE" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/Tectonic.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/Tectonic.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/client/ConfigScreenBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/client/ConfigScreenBuilder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/config/ConfigState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/config/ConfigState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/worldgen/densityfunction/ConfigNoise.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/worldgen/densityfunction/ConfigNoise.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/tectonic/lang/en_us.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/tectonic/lang/en_us.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/biome/volcanic_crater.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/biome/volcanic_crater.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/biome/volcanic_island.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/biome/volcanic_island.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/density_function/noise/island/raw_center_distance.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/density_function/noise/island/raw_center_distance.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/density_function/noise/island/selector.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/density_function/noise/island/selector.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/META-INF/neoforge.mods.toml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/META-INF/neoforge.mods.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/fabric.mod.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/fabric.mod.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/stonecutter.properties.toml" beforeDir="false" afterPath="$PROJECT_DIR$/stonecutter.properties.toml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/uploader.py" beforeDir="false" afterPath="$PROJECT_DIR$/uploader.py" afterDir="false" />
     </list>
@@ -196,7 +142,7 @@
   },
   "keyToStringList": {
     "dev.kikugie.stonecutter.projects": [
-      "{\"id\":\"tectonic\",\"path\":\":\",\"identityPath\":\":\",\"name\":\"tectonic\",\"qName\":\"tectonic\",\"group\":\"\",\"version\":\"unspecified\",\"projectDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\"},\"buildDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\build\"},\"buildFile\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\stonecutter.gradle.kts\"},\"externalSystemId\":\"GRADLE\",\"childProjects\":{\"26.3-fabric\":{\"id\":\":26.3-fabric\",\"path\":\":26.3-fabric\",\"identityPath\":\":26.3-fabric\",\"name\":\"26.3-fabric\",\"qName\":\":26.3-fabric\",\"group\":\"tectonic\",\"version\":\"3.1.0+beta2-fabric-26.3\",\"projectDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\versions\\\\26.3-fabric\"},\"buildDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\versions\\\\26.3-fabric\\\\build\"},\"buildFile\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\build.fabric.gradle.kts\"},\"externalSystemId\":\"GRADLE\",\"childProjects\":{},\"sourceSetModel\":{\"taskArtifacts\":[],\"configurationArtifacts\":{},\"sourceSets\":{},\"additionalArtifacts\":[]},\"taskModel\":{\"tasks\":{}}},\"26.3-neoforge\":{\"id\":\":26.3-neoforge\",\"path\":\":26.3-neoforge\",\"identityPath\":\":26.3-neoforge\",\"name\":\"26.3-neoforge\",\"qName\":\":26.3-neoforge\",\"group\":\"tectonic\",\"version\":\"3.1.0+beta2-neoforge-26.3\",\"projectDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\versions\\\\26.3-neoforge\"},\"buildDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\versions\\\\26.3-neoforge\\\\build\"},\"buildFile\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\build.neoforge.gradle.kts\"},\"externalSystemId\":\"GRADLE\",\"childProjects\":{},\"sourceSetModel\":{\"taskArtifacts\":[],\"configurationArtifacts\":{},\"sourceSets\":{},\"additionalArtifacts\":[]},\"taskModel\":{\"tasks\":{}}},\"buildSrc\":{\"id\":\":buildSrc\",\"path\":\":\",\"identityPath\":\":buildSrc\",\"name\":\"buildSrc\",\"qName\":\"buildSrc\",\"group\":\"\",\"version\":\"unspecified\",\"projectDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\buildSrc\"},\"buildDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\buildSrc\\\\build\"},\"buildFile\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\buildSrc\\\\build.gradle.kts\"},\"externalSystemId\":\"GRADLE\",\"childProjects\":{},\"sourceSetModel\":{\"taskArtifacts\":[],\"configurationArtifacts\":{},\"sourceSets\":{},\"additionalArtifacts\":[]},\"taskModel\":{\"tasks\":{}}}},\"sourceSetModel\":{\"taskArtifacts\":[],\"configurationArtifacts\":{},\"sourceSets\":{},\"additionalArtifacts\":[]},\"taskModel\":{\"tasks\":{}}}"
+      "{\"id\":\"tectonic\",\"path\":\":\",\"identityPath\":\":\",\"name\":\"tectonic\",\"qName\":\"tectonic\",\"group\":\"\",\"version\":\"unspecified\",\"projectDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\"},\"buildDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\build\"},\"buildFile\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\stonecutter.gradle.kts\"},\"externalSystemId\":\"GRADLE\",\"childProjects\":{\"26.3-fabric\":{\"id\":\":26.3-fabric\",\"path\":\":26.3-fabric\",\"identityPath\":\":26.3-fabric\",\"name\":\"26.3-fabric\",\"qName\":\":26.3-fabric\",\"group\":\"tectonic\",\"version\":\"3.1.0+beta3-fabric-26.3\",\"projectDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\versions\\\\26.3-fabric\"},\"buildDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\versions\\\\26.3-fabric\\\\build\"},\"buildFile\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\build.fabric.gradle.kts\"},\"externalSystemId\":\"GRADLE\",\"childProjects\":{},\"sourceSetModel\":{\"taskArtifacts\":[],\"configurationArtifacts\":{},\"sourceSets\":{},\"additionalArtifacts\":[]},\"taskModel\":{\"tasks\":{}}},\"26.3-neoforge\":{\"id\":\":26.3-neoforge\",\"path\":\":26.3-neoforge\",\"identityPath\":\":26.3-neoforge\",\"name\":\"26.3-neoforge\",\"qName\":\":26.3-neoforge\",\"group\":\"tectonic\",\"version\":\"3.1.0+beta3-neoforge-26.3\",\"projectDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\versions\\\\26.3-neoforge\"},\"buildDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\versions\\\\26.3-neoforge\\\\build\"},\"buildFile\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\build.neoforge.gradle.kts\"},\"externalSystemId\":\"GRADLE\",\"childProjects\":{},\"sourceSetModel\":{\"taskArtifacts\":[],\"configurationArtifacts\":{},\"sourceSets\":{},\"additionalArtifacts\":[]},\"taskModel\":{\"tasks\":{}}},\"buildSrc\":{\"id\":\":buildSrc\",\"path\":\":\",\"identityPath\":\":buildSrc\",\"name\":\"buildSrc\",\"qName\":\"buildSrc\",\"group\":\"\",\"version\":\"unspecified\",\"projectDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\buildSrc\"},\"buildDir\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\buildSrc\\\\build\"},\"buildFile\":{\"path\":\"C:\\\\Users\\\\ldglo\\\\Documents\\\\Github\\\\tectonic\\\\26.3\\\\buildSrc\\\\build.gradle.kts\"},\"externalSystemId\":\"GRADLE\",\"childProjects\":{},\"sourceSetModel\":{\"taskArtifacts\":[],\"configurationArtifacts\":{},\"sourceSets\":{},\"additionalArtifacts\":[]},\"taskModel\":{\"tasks\":{}}}},\"sourceSetModel\":{\"taskArtifacts\":[],\"configurationArtifacts\":{},\"sourceSets\":{},\"additionalArtifacts\":[]},\"taskModel\":{\"tasks\":{}}}"
     ]
   }
 }]]></component>
@@ -220,7 +166,7 @@
       <recent name="dev.worldgen.tectonic.platform.fabric" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.Minecraft Client (:26.3-fabric)">
+  <component name="RunManager" selected="Gradle.stonecutter [build]">
     <configuration name="21.1-neoforge - Client" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="net.neoforged.devlaunch.Main" />
       <module name="tectonic.21.1-neoforge.main" />
@@ -410,8 +356,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.27258.136" />
-        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.27258.136" />
+        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.27258.169" />
+        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.27258.169" />
       </set>
     </attachedChunks>
   </component>
@@ -479,7 +425,23 @@
       <option name="project" value="LOCAL" />
       <updated>1792890672510</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Add ores under volcanoes, island distance config option">
+      <option name="closed" value="true" />
+      <created>1794015545678</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1794015545678</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Add ores under volcanoes, island distance config option">
+      <option name="closed" value="true" />
+      <created>1794015807933</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1794015807933</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -492,6 +454,7 @@
     <MESSAGE value="New island stuff" />
     <MESSAGE value="3.0.30-32" />
     <MESSAGE value="First beta for island update :tada:" />
-    <option name="LAST_COMMIT_MESSAGE" value="First beta for island update :tada:" />
+    <MESSAGE value="Add ores under volcanoes, island distance config option" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add ores under volcanoes, island distance config option" />
   </component>
 </project>
