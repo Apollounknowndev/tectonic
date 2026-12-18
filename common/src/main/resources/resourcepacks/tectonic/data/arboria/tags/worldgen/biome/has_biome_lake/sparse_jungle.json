@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:sparse_jungle",
+    "grandeur:sparse_rainforest"
+  ]
+}

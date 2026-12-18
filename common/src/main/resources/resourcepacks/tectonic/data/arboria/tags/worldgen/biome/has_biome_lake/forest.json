@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:forest",
+    "grandeur:oak_forest"
+  ]
+}
