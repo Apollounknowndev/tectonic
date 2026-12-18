@@ -2,16 +2,42 @@ plugins {
     id 'tectonic-loader'
     id 'net.neoforged.moddev'
     id 'me.modmuss50.mod-publish-plugin' version '0.5.1'
+    // RoadWeaver: moves the bundled LWJGL OpenCL binding into a private package
+    id 'com.gradleup.shadow' version '8.3.6'
 }
 
 repositories {
     maven {
         url = "https://api.modrinth.com/maven"
     }
+    // RoadWeaver's config screens use Cloth Config
+    maven {
+        name = 'Shedaniel'
+        url = 'https://maven.shedaniel.me/'
+        content { includeGroupAndSubgroups('me.shedaniel') }
+    }
+}
+
+configurations {
+    // LWJGL OpenCL binding for RoadWeaver's GPU terrain sampling, shaded and relocated into the mod jar
+    shadeOpenCl { transitive = false }
 }
 
 dependencies {
     implementation "maven.modrinth:lithostitched:${lithostitched_version}-neoforge-1.21"
+
+    // Circumnavigate's optional Iris compat mixin
+    compileOnly "maven.modrinth:iris:1.8.8+1.21.1-neoforge"
+
+    // RoadWeaver (MIT, shiroha-233)
+    implementation "me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}"
+    jarJar("me.shedaniel.cloth:cloth-config-neoforge") {
+        version { strictly "[${cloth_config_version},)"; prefer cloth_config_version }
+    }
+    // Minecraft's client already has the LWJGL core; only the OpenCL binding is bundled. Dedicated
+    // servers have no LWJGL, so RoadWeaver falls back to CPU terrain sampling there.
+    compileOnly "org.lwjgl:lwjgl-opencl:${lwjgl_opencl_version}"
+    shadeOpenCl "org.lwjgl:lwjgl-opencl:${lwjgl_opencl_version}"
 }
 
 neoForge {
@@ -19,8 +45,13 @@ neoForge {
 
     def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
     if (at.exists()) {
-        accessTransformers.add(at.absolutePath)
+        accessTransformers.from(at.absolutePath)
     }
+    // Circumnavigate's access widener, converted to an access transformer
+    accessTransformers.from('src/main/resources/META-INF/accesstransformer.cfg')
+
+    // Replaces Fabric Loom's injected interfaces from Circumnavigate (compile-time only; mixins implement them at runtime)
+    interfaceInjectionData.from('src/main/resources/META-INF/interfaces.json')
 
     parchment {
         minecraftVersion = parchment_minecraft
@@ -41,6 +72,9 @@ neoForge {
         server {
             server()
         }
+        gameTestServer {
+            type = "gameTestServer"
+        }
     }
     mods {
         "${mod_id}" {
@@ -51,8 +85,93 @@ neoForge {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
+// The merged Circumnavigate and RoadWeaver sources were not written for doclint (mixin @reason tags,
+// bare < and > in comments), which would fail the javadoc jar.
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+// Dev runs get the OpenCL binding without its module-info, like the release jar: the stock jar
+// requires the org.lwjgl module, which a dedicated server does not have, so the server would not start.
+def devOpenClJar = tasks.register('devOpenClJar', Jar) {
+    description = 'LWJGL OpenCL binding without module-info, for dev runs.'
+    archiveFileName = 'lwjgl-opencl-nomodule.jar'
+    destinationDirectory = layout.buildDirectory.dir('tmp/devOpenClJar')
+    from({ configurations.shadeOpenCl.collect { zipTree(it) } }) {
+        exclude 'module-info.class', 'META-INF/versions/**', 'META-INF/INDEX.LIST'
+    }
+}
+
+dependencies {
+    // Configuration created by the neoForge block above
+    additionalRuntimeClasspath files(devOpenClJar)
+}
+
+// RoadWeaver bundles the LWJGL OpenCL binding. NeoForge loads mods as JPMS modules, so if another
+// mod also shipped org.lwjgl.opencl the game would refuse to start; RoadWeaver's upstream fix
+// (its issue #115) relocates the binding, done here over the finished jar (jar-in-jar included).
+jar {
+    archiveClassifier = 'unshaded'
+    // BSD-3-Clause requires this notice wherever the bundled OpenCL binding ships
+    from(rootProject.file('licenses/lwjgl-BSD-3-Clause.txt'))
+}
+
+tasks.named('shadowJar') {
+    enabled = false
+}
+
+// Step 1: relocate the OpenCL binding. Nested jar-in-jar files are kept out of Shadow, which would
+// otherwise unpack them into the mod jar.
+def relocateOpenCl = tasks.register('relocateOpenCl', com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar) {
+    description = 'Copies the mod jar with the LWJGL OpenCL binding relocated into RoadWeaver\'s package.'
+    archiveClassifier = 'relocated'
+    destinationDirectory = layout.buildDirectory.dir('tmp/relocateOpenCl')
+    from(zipTree(tasks.named('jar').flatMap { it.archiveFile })) {
+        exclude 'META-INF/jarjar/**', 'META-INF/MANIFEST.MF'
+    }
+    configurations = [project.configurations.shadeOpenCl]
+    exclude 'module-info.class', 'META-INF/versions/**', 'META-INF/INDEX.LIST', 'META-INF/maven/**'
+    relocate 'org.lwjgl.opencl', 'net.shiroha233.roadweaver.shaded.lwjgl.opencl'
+}
+
+// Step 2: the release jar = relocated classes + the untouched jar-in-jar files.
+def shadedJar = tasks.register('shadedJar', Jar) {
+    group = 'build'
+    description = 'Builds the release jar (OpenCL binding relocated, jar-in-jar kept).'
+    archiveClassifier = ''
+    from(zipTree(relocateOpenCl.flatMap { it.archiveFile })) {
+        exclude 'META-INF/MANIFEST.MF'
+    }
+    from(zipTree(tasks.named('jar').flatMap { it.archiveFile })) {
+        include 'META-INF/jarjar/**'
+    }
+    manifest.from(tasks.named('jar').get().manifest)
+}
+
+tasks.named('assemble') { dependsOn shadedJar }
+
+tasks.register('verifyOpenClPackaging') {
+    group = 'verification'
+    description = 'Checks that the OpenCL binding is only in the relocated package and no LWJGL classes leak out.'
+    dependsOn shadedJar
+    doLast {
+        def names = []
+        new java.util.zip.ZipFile(shadedJar.get().archiveFile.get().asFile).withCloseable { zip ->
+            zip.entries().each { names << it.name }
+        }
+        boolean embedded = names.contains('net/shiroha233/roadweaver/shaded/lwjgl/opencl/CL.class')
+        boolean leaked = names.any { it.startsWith('org/lwjgl/') && it.endsWith('.class') }
+        if (!embedded || leaked) {
+            throw new GradleException("Invalid LWJGL OpenCL layout in ${shadedJar.get().archiveFile.get().asFile.name} (embedded=${embedded}, leaked=${leaked})")
+        }
+    }
+}
+
+tasks.named('check') { dependsOn 'verifyOpenClPackaging' }
+
 publishMods {
-    file = jar.archiveFile
+    file = shadedJar.flatMap { it.archiveFile }
     changelog = "${update_changelog}"
     type = STABLE
     modLoaders.add("neoforge")

@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:dripstone_caves",
+    "minecraft:lush_caves",
+    "minecraft:deep_dark",
+    "minecraft:mushroom_fields",
+    "minecraft:beach",
+    "minecraft:snowy_beach",
+    "minecraft:stony_shore"
+  ]
+}

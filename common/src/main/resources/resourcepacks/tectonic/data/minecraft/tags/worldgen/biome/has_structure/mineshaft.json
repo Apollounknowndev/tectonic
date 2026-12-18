@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:diorite_cliffs",
+    "grandeur:glacial_spires",
+    "grandeur:chaparrals",
+    "grandeur:desert",
+    "grandeur:oasis",
+    "grandeur:desert_hills",
+    "grandeur:dunes",
+    "grandeur:savanna",
+    "grandeur:shrubland",
+    "grandeur:tundra",
+    "grandeur:grasslands",
+    "grandeur:pumpkin_pastures",
+    "grandeur:marsh",
+    "grandeur:swamp",
+    "grandeur:pocosin",
+    "grandeur:bog",
+    "grandeur:tropical_mire",
+    "grandeur:mangrove_moors",
+    "grandeur:plateaus"
+  ]
+}

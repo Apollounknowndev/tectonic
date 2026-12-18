@@ -1,0 +1,9 @@
+{
+  "values": [
+    "grandeur:steppe",
+    "grandeur:boreal_forest",
+    "grandeur:montane_forest",
+    "grandeur:redwood_forest",
+    "grandeur:temperate_rainforest"
+  ]
+}

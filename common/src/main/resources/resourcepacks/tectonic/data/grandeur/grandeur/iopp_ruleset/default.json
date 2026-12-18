@@ -1,0 +1,256 @@
+{
+  "region_size": 512,
+  "blend_radius": 12,
+  "zones": {
+    "badlands": {
+      "flat": "grandeur:red_desert",
+      "forest": "grandeur:wooded_badlands",
+      "elevated": "grandeur:mesa",
+      "weird": "grandeur:outbacks",
+      "river_mesh": "grandeur:canyon"
+    },
+    "desert": {
+      "flat": "grandeur:desert",
+      "forest": "grandeur:oasis",
+      "elevated": "grandeur:desert_hills",
+      "weird": "grandeur:dunes",
+      "river_mesh": "grandeur:nile"
+    },
+    "jungle": {
+      "flat": "grandeur:sparse_rainforest",
+      "forest": "grandeur:tropical_rainforest",
+      "elevated": "grandeur:bamboo_grove",
+      "weird": "grandeur:jagged_jungle",
+      "river_mesh": "grandeur:tropical_mire"
+    },
+    "plains": {
+      "flat": "grandeur:grasslands",
+      "forest": "grandeur:oak_forest",
+      "elevated": "grandeur:hills",
+      "weird": "grandeur:pumpkin_pastures",
+      "river_mesh": "grandeur:valley"
+    },
+    "savanna": {
+      "flat": "grandeur:savanna",
+      "forest": "grandeur:shrubland",
+      "elevated": "grandeur:plateaus",
+      "weird": "grandeur:chaparrals",
+      "river_mesh": "grandeur:oxbow_savanna"
+    },
+    "swamp": {
+      "flat": "grandeur:marsh",
+      "forest": "grandeur:swamp",
+      "elevated": "grandeur:pocosin",
+      "weird": "grandeur:mangrove_moors",
+      "river_mesh": "grandeur:bog"
+    },
+    "taiga": {
+      "flat": "grandeur:steppe",
+      "forest": "grandeur:boreal_forest",
+      "elevated": "grandeur:montane_forest",
+      "weird": "grandeur:redwood_forest",
+      "river_mesh": "grandeur:temperate_rainforest"
+    },
+    "tundra": {
+      "flat": "grandeur:tundra",
+      "forest": "grandeur:frozen_forest",
+      "elevated": "grandeur:alpine_slopes",
+      "weird": "grandeur:glacial_spires",
+      "river_mesh": "grandeur:frozen_fjord"
+    }
+  },
+  "oceans": {
+    "frozen": {
+      "shallow": "minecraft:frozen_ocean",
+      "deep": "minecraft:deep_frozen_ocean"
+    },
+    "temperate": {
+      "shallow": "minecraft:cold_ocean",
+      "deep": "minecraft:deep_cold_ocean"
+    },
+    "tropical": {
+      "shallow": "minecraft:ocean",
+      "deep": "minecraft:deep_ocean"
+    },
+    "arid": {
+      "shallow": "minecraft:lukewarm_ocean",
+      "deep": "minecraft:deep_lukewarm_ocean"
+    }
+  },
+  "mountains": [
+    {
+      "from": "minecraft:jagged_peaks",
+      "to": "minecraft:jagged_peaks"
+    },
+    {
+      "from": "minecraft:frozen_peaks",
+      "to": "minecraft:frozen_peaks"
+    },
+    {
+      "from": "minecraft:stony_peaks",
+      "to": "grandeur:gravel_mountains"
+    },
+    {
+      "from": "minecraft:snowy_slopes",
+      "to": "grandeur:alpine_grove"
+    }
+  ],
+  "rules": [
+    {
+      "id": "birch_forest",
+      "scale_class": "S96",
+      "priority": 10,
+      "zone": "temperate",
+      "probability": 0.35,
+      "quota": {
+        "per_region": 1
+      },
+      "result_biome": "minecraft:birch_forest"
+    },
+    {
+      "id": "dark_forest",
+      "scale_class": "S96",
+      "priority": 20,
+      "zone": "swamp",
+      "climate": {
+        "continentalness": [
+          -0.1,
+          1.0
+        ]
+      },
+      "probability": 0.3,
+      "quota": {
+        "per_region": 1
+      },
+      "result_biome": "minecraft:dark_forest"
+    },
+    {
+      "id": "flower_forest",
+      "scale_class": "S64",
+      "priority": 10,
+      "zone": "plains",
+      "probability": 0.3,
+      "quota": {
+        "per_region": 1
+      },
+      "result_biome": "minecraft:flower_forest"
+    },
+    {
+      "id": "sunflower_plains",
+      "scale_class": "S64",
+      "priority": 20,
+      "zone": "plains",
+      "probability": 0.3,
+      "quota": {
+        "per_region": 1
+      },
+      "result_biome": "minecraft:sunflower_plains"
+    },
+    {
+      "id": "cherry_grove",
+      "scale_class": "S64",
+      "priority": 30,
+      "zone": "temperate",
+      "climate": {
+        "erosion": [
+          -1.0,
+          0.0
+        ]
+      },
+      "probability": 0.25,
+      "rarity_mode": "binary",
+      "result_biome": "minecraft:cherry_grove"
+    },
+    {
+      "id": "savanna_shrub_fringe",
+      "type": "border",
+      "scale_class": "S32",
+      "priority": 0,
+      "probability": 0.6,
+      "border": {
+        "host": "#grandeur:savanna",
+        "thickness_class": "S32",
+        "not_near": [
+          "#grandeur:oceans"
+        ],
+        "min_distance": 0
+      },
+      "result_biome": "grandeur:shrubland"
+    },
+    {
+      "id": "old_birch_fringe",
+      "type": "border",
+      "scale_class": "S32",
+      "priority": 10,
+      "probability": 0.7,
+      "quota": {
+        "per_region": 4
+      },
+      "border": {
+        "host": "minecraft:birch_forest",
+        "thickness_class": "S32",
+        "min_distance": 96
+      },
+      "result_biome": "minecraft:old_growth_birch_forest"
+    },
+    {
+      "id": "gravel_beach",
+      "type": "border",
+      "scale_class": "S32",
+      "priority": 20,
+      "zone": "frozen",
+      "probability": 0.8,
+      "quota": {
+        "per_region": 6,
+        "patch": [
+          32,
+          32
+        ]
+      },
+      "border": {
+        "host": [
+          "minecraft:beach",
+          "minecraft:snowy_beach"
+        ],
+        "thickness_class": "S32",
+        "min_distance": 128
+      },
+      "result_biome": "grandeur:gravel_beach"
+    },
+    {
+      "id": "diorite_cliffs",
+      "type": "border",
+      "scale_class": "S32",
+      "priority": 20,
+      "zone": "temperate",
+      "probability": 0.8,
+      "quota": {
+        "per_region": 6,
+        "patch": [
+          32,
+          32
+        ]
+      },
+      "border": {
+        "host": "minecraft:stony_shore",
+        "thickness_class": "S32",
+        "min_distance": 128
+      },
+      "result_biome": "grandeur:diorite_cliffs"
+    },
+    {
+      "id": "archipelago",
+      "type": "isle",
+      "scale_class": "S64",
+      "priority": 10,
+      "zone": "tropical",
+      "host": [
+        "minecraft:ocean",
+        "minecraft:lukewarm_ocean"
+      ],
+      "probability": 0.3,
+      "rarity_mode": "binary",
+      "result_biome": "grandeur:archipelago"
+    }
+  ]
+}

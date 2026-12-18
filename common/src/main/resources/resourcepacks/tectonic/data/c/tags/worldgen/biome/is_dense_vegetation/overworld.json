@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:temperate_rainforest",
+    "grandeur:tropical_rainforest",
+    "grandeur:jagged_jungle",
+    "grandeur:bamboo_grove",
+    "grandeur:tropical_mire",
+    "grandeur:mangrove_moors"
+  ]
+}

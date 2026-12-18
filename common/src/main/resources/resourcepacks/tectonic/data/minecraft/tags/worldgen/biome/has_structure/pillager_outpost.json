@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:desert",
+    "grandeur:oasis",
+    "grandeur:desert_hills",
+    "grandeur:dunes",
+    "grandeur:grasslands",
+    "grandeur:pumpkin_pastures",
+    "grandeur:savanna",
+    "grandeur:shrubland",
+    "grandeur:tundra",
+    "grandeur:boreal_forest",
+    "grandeur:alpine_slopes",
+    "grandeur:alpine_grove"
+  ]
+}

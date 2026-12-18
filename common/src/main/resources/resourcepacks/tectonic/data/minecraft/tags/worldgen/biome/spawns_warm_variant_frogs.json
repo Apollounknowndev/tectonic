@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:desert",
+    "grandeur:oasis",
+    "grandeur:desert_hills",
+    "grandeur:dunes",
+    "grandeur:tropical_mire",
+    "grandeur:mangrove_moors"
+  ]
+}

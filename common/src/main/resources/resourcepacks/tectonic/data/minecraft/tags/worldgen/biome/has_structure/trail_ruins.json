@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:boreal_forest",
+    "grandeur:frozen_forest",
+    "grandeur:redwood_forest",
+    "grandeur:temperate_rainforest",
+    "grandeur:tropical_rainforest",
+    "grandeur:jagged_jungle"
+  ]
+}

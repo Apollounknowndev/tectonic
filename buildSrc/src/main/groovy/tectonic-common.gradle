@@ -98,10 +98,11 @@ processResources {
             'neoforge_version'             : neoforge_version,
             'neoforge_loader_version_range': neoforge_loader_version_range,
 
-            "lithostitched_version"        : lithostitched_version
+            "lithostitched_version"        : lithostitched_version,
+            "cloth_config_version"         : cloth_config_version
     ]
 
-    filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/neoforge.mods.toml', '*.mixins.json']) {
+    filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/neoforge.mods.toml', 'tectonic*.mixins.json']) {
         expand expandProps
     }
     inputs.properties(expandProps)

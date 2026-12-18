@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:plateaus",
+    "grandeur:chaparrals",
+    "grandeur:diorite_cliffs"
+  ]
+}

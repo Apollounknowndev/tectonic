@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:temperate_rainforest",
+    "grandeur:bamboo_grove",
+    "grandeur:sparse_rainforest",
+    "grandeur:mesa",
+    "grandeur:canyon",
+    "grandeur:plateaus",
+    "grandeur:chaparrals",
+    "grandeur:glacial_spires",
+    "grandeur:gravel_mountains"
+  ]
+}

@@ -1,0 +1,56 @@
+package net.shiroha233.roadweaver.persistence;
+
+import net.shiroha233.roadweaver.core.model.StructureConnection;
+import net.shiroha233.roadweaver.core.model.StructureInfo;
+import net.shiroha233.roadweaver.core.model.StructureLocationData;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * 跨平台世界数据访问抽象，由 Fabric/Forge 平台端提供实现
+ */
+public abstract class WorldDataProvider {
+
+    public static WorldDataProvider getInstance() {
+        return net.shiroha233.roadweaver.persistence.neoforge.WorldDataProviderImpl.getInstance();
+    }
+
+    public abstract StructureLocationData getStructureLocations(ServerLevel level);
+    public abstract void setStructureLocations(ServerLevel level, StructureLocationData data);
+
+    public abstract List<StructureConnection> getStructureConnections(ServerLevel level);
+    public abstract void setStructureConnections(ServerLevel level, List<StructureConnection> connections);
+
+    public abstract Set<Long> getPlannedTileKeys(ServerLevel level);
+    public abstract void setPlannedTileKeys(ServerLevel level, Set<Long> keys);
+    public abstract Map<Long, Long> getPlannedTileCenters(ServerLevel level);
+    public abstract void setPlannedTileCenters(ServerLevel level, Map<Long, Long> centers);
+
+    public boolean isPlannedTile(ServerLevel level, long tileKey) {
+        return StructureFileStorage.isPlannedTile(level, tileKey);
+    }
+
+    public void markPlannedTile(ServerLevel level, long tileKey, int centerChunkX, int centerChunkZ) {
+        StructureFileStorage.markPlannedTile(level, tileKey, centerChunkX, centerChunkZ);
+    }
+
+    public void prunePlannedTilesIfTooLarge(ServerLevel level, int maxKeys) {
+        StructureFileStorage.prunePlannedTilesIfTooLarge(level, maxKeys);
+    }
+
+
+    public void addStructureLocation(ServerLevel level, BlockPos pos) {
+        StructureLocationData data = getStructureLocations(level);
+        List<BlockPos> locations = new ArrayList<>(data != null ? data.structureLocations() : new ArrayList<>());
+        List<StructureInfo> infos = new ArrayList<>(data != null ? data.structureInfos() : new ArrayList<>());
+        if (!locations.contains(pos)) {
+            locations.add(pos);
+            setStructureLocations(level, new StructureLocationData(locations, infos));
+        }
+    }
+}

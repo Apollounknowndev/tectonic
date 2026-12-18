@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:red_desert",
+    "grandeur:outbacks",
+    "grandeur:mesa",
+    "grandeur:canyon",
+    "grandeur:wooded_badlands"
+  ]
+}

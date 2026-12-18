@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#grandeur:badlands",
+    "#grandeur:desert",
+    "#grandeur:jungle",
+    "#grandeur:plains",
+    "#grandeur:savanna",
+    "#grandeur:swamp",
+    "#grandeur:taiga",
+    "#grandeur:tundra",
+    "#grandeur:mountains",
+    "#grandeur:isles"
+  ]
+}

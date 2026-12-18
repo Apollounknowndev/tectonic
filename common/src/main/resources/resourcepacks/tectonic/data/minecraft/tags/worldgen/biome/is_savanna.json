@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:savanna",
+    "grandeur:shrubland",
+    "grandeur:plateaus",
+    "grandeur:chaparrals"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:tropical_rainforest",
+    "grandeur:jagged_jungle",
+    "grandeur:bamboo_grove",
+    "grandeur:sparse_rainforest",
+    "grandeur:desert",
+    "grandeur:oasis",
+    "grandeur:desert_hills",
+    "grandeur:dunes",
+    "grandeur:red_desert",
+    "grandeur:outbacks",
+    "grandeur:wooded_badlands",
+    "grandeur:mesa",
+    "grandeur:canyon",
+    "grandeur:savanna",
+    "grandeur:shrubland",
+    "grandeur:plateaus",
+    "grandeur:chaparrals"
+  ]
+}

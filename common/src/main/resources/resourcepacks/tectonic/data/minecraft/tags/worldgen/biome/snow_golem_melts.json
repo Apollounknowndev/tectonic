@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:red_desert",
+    "grandeur:outbacks",
+    "grandeur:desert",
+    "grandeur:oasis",
+    "grandeur:desert_hills",
+    "grandeur:dunes",
+    "grandeur:mesa",
+    "grandeur:canyon",
+    "grandeur:savanna",
+    "grandeur:shrubland",
+    "grandeur:plateaus",
+    "grandeur:chaparrals",
+    "grandeur:wooded_badlands"
+  ]
+}

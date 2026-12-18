@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:wooded_badlands",
+    "grandeur:savanna",
+    "grandeur:shrubland",
+    "grandeur:plateaus",
+    "grandeur:sparse_rainforest",
+    "grandeur:chaparrals",
+    "grandeur:montane_forest",
+    "grandeur:steppe",
+    "grandeur:gravel_mountains"
+  ]
+}

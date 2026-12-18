@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:nile",
+    "grandeur:valley",
+    "grandeur:oxbow_savanna",
+    "grandeur:frozen_fjord"
+  ]
+}

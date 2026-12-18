@@ -18,8 +18,8 @@
     "size_vertical": 2
   },
   "noise_router": {
-    "barrier": "minecraft:overworld/noise_router/barrier", 
-    "continents": "minecraft:overworld/noise_router/continents", 
+    "barrier": "minecraft:overworld/noise_router/barrier",
+    "continents": "minecraft:overworld/noise_router/continents",
     "depth": "minecraft:overworld_large_biomes/noise_router/depth",
     "erosion": "minecraft:overworld/noise_router/erosion",
     "final_density": "minecraft:overworld_large_biomes/noise_router/final_density",
@@ -133,7 +133,8 @@
                     "if_true": {
                       "type": "minecraft:biome",
                       "biome_is": [
-                        "minecraft:wooded_badlands"
+                        "minecraft:wooded_badlands",
+                        "grandeur:wooded_badlands"
                       ]
                     },
                     "then_run": {
@@ -232,7 +233,11 @@
                     "if_true": {
                       "type": "minecraft:biome",
                       "biome_is": [
-                        "minecraft:swamp"
+                        "minecraft:swamp",
+                        "grandeur:marsh",
+                        "grandeur:swamp",
+                        "grandeur:pocosin",
+                        "grandeur:bog"
                       ]
                     },
                     "then_run": {
@@ -284,7 +289,9 @@
                     "if_true": {
                       "type": "minecraft:biome",
                       "biome_is": [
-                        "minecraft:mangrove_swamp"
+                        "minecraft:mangrove_swamp",
+                        "grandeur:tropical_mire",
+                        "grandeur:mangrove_moors"
                       ]
                     },
                     "then_run": {
@@ -341,7 +348,12 @@
                 "biome_is": [
                   "minecraft:badlands",
                   "minecraft:eroded_badlands",
-                  "minecraft:wooded_badlands"
+                  "minecraft:wooded_badlands",
+                  "grandeur:red_desert",
+                  "grandeur:outbacks",
+                  "grandeur:mesa",
+                  "grandeur:canyon",
+                  "grandeur:wooded_badlands"
                 ]
               },
               "then_run": {
@@ -859,7 +871,9 @@
                           "if_true": {
                             "type": "minecraft:biome",
                             "biome_is": [
-                              "minecraft:grove"
+                              "minecraft:grove",
+                              "grandeur:alpine_slopes",
+                              "grandeur:alpine_grove"
                             ]
                           },
                           "then_run": {
@@ -950,7 +964,8 @@
                               "if_true": {
                                 "type": "minecraft:biome",
                                 "biome_is": [
-                                  "minecraft:stony_shore"
+                                  "minecraft:stony_shore",
+                                  "grandeur:diorite_cliffs"
                                 ]
                               },
                               "then_run": {
@@ -1006,7 +1021,8 @@
                               "if_true": {
                                 "type": "minecraft:biome",
                                 "biome_is": [
-                                  "minecraft:windswept_hills"
+                                  "minecraft:windswept_hills",
+                                  "grandeur:steppe"
                                 ]
                               },
                               "then_run": {
@@ -1032,7 +1048,9 @@
                                 "biome_is": [
                                   "minecraft:warm_ocean",
                                   "minecraft:beach",
-                                  "minecraft:snowy_beach"
+                                  "minecraft:snowy_beach",
+                                  "grandeur:gravel_beach",
+                                  "grandeur:archipelago"
                                 ]
                               },
                               "then_run": {
@@ -1068,7 +1086,11 @@
                               "if_true": {
                                 "type": "minecraft:biome",
                                 "biome_is": [
-                                  "minecraft:desert"
+                                  "minecraft:desert",
+                                  "grandeur:desert",
+                                  "grandeur:oasis",
+                                  "grandeur:desert_hills",
+                                  "grandeur:dunes"
                                 ]
                               },
                               "then_run": {
@@ -1121,7 +1143,8 @@
                           "if_true": {
                             "type": "minecraft:biome",
                             "biome_is": [
-                              "minecraft:windswept_savanna"
+                              "minecraft:windswept_savanna",
+                              "grandeur:chaparrals"
                             ]
                           },
                           "then_run": {
@@ -1165,7 +1188,8 @@
                           "if_true": {
                             "type": "minecraft:biome",
                             "biome_is": [
-                              "minecraft:windswept_gravelly_hills"
+                              "minecraft:windswept_gravelly_hills",
+                              "grandeur:gravel_mountains"
                             ]
                           },
                           "then_run": {
@@ -1296,7 +1320,9 @@
                             "type": "minecraft:biome",
                             "biome_is": [
                               "minecraft:old_growth_pine_taiga",
-                              "minecraft:old_growth_spruce_taiga"
+                              "minecraft:old_growth_spruce_taiga",
+                              "grandeur:redwood_forest",
+                              "grandeur:temperate_rainforest"
                             ]
                           },
                           "then_run": {
@@ -1343,7 +1369,8 @@
                           "if_true": {
                             "type": "minecraft:biome",
                             "biome_is": [
-                              "minecraft:ice_spikes"
+                              "minecraft:ice_spikes",
+                              "grandeur:glacial_spires"
                             ]
                           },
                           "then_run": {
@@ -1367,7 +1394,9 @@
                           "if_true": {
                             "type": "minecraft:biome",
                             "biome_is": [
-                              "minecraft:mangrove_swamp"
+                              "minecraft:mangrove_swamp",
+                              "grandeur:tropical_mire",
+                              "grandeur:mangrove_moors"
                             ]
                           },
                           "then_run": {
@@ -1644,7 +1673,9 @@
                           "if_true": {
                             "type": "minecraft:biome",
                             "biome_is": [
-                              "minecraft:grove"
+                              "minecraft:grove",
+                              "grandeur:alpine_slopes",
+                              "grandeur:alpine_grove"
                             ]
                           },
                           "then_run": {
@@ -1726,7 +1757,8 @@
                               "if_true": {
                                 "type": "minecraft:biome",
                                 "biome_is": [
-                                  "minecraft:stony_shore"
+                                  "minecraft:stony_shore",
+                                  "grandeur:diorite_cliffs"
                                 ]
                               },
                               "then_run": {
@@ -1782,7 +1814,8 @@
                               "if_true": {
                                 "type": "minecraft:biome",
                                 "biome_is": [
-                                  "minecraft:windswept_hills"
+                                  "minecraft:windswept_hills",
+                                  "grandeur:steppe"
                                 ]
                               },
                               "then_run": {
@@ -1808,7 +1841,9 @@
                                 "biome_is": [
                                   "minecraft:warm_ocean",
                                   "minecraft:beach",
-                                  "minecraft:snowy_beach"
+                                  "minecraft:snowy_beach",
+                                  "grandeur:gravel_beach",
+                                  "grandeur:archipelago"
                                 ]
                               },
                               "then_run": {
@@ -1844,7 +1879,11 @@
                               "if_true": {
                                 "type": "minecraft:biome",
                                 "biome_is": [
-                                  "minecraft:desert"
+                                  "minecraft:desert",
+                                  "grandeur:desert",
+                                  "grandeur:oasis",
+                                  "grandeur:desert_hills",
+                                  "grandeur:dunes"
                                 ]
                               },
                               "then_run": {
@@ -1897,7 +1936,8 @@
                           "if_true": {
                             "type": "minecraft:biome",
                             "biome_is": [
-                              "minecraft:windswept_savanna"
+                              "minecraft:windswept_savanna",
+                              "grandeur:chaparrals"
                             ]
                           },
                           "then_run": {
@@ -1921,7 +1961,8 @@
                           "if_true": {
                             "type": "minecraft:biome",
                             "biome_is": [
-                              "minecraft:windswept_gravelly_hills"
+                              "minecraft:windswept_gravelly_hills",
+                              "grandeur:gravel_mountains"
                             ]
                           },
                           "then_run": {
@@ -2028,7 +2069,9 @@
                           "if_true": {
                             "type": "minecraft:biome",
                             "biome_is": [
-                              "minecraft:mangrove_swamp"
+                              "minecraft:mangrove_swamp",
+                              "grandeur:tropical_mire",
+                              "grandeur:mangrove_moors"
                             ]
                           },
                           "then_run": {
@@ -2054,7 +2097,9 @@
                       "biome_is": [
                         "minecraft:warm_ocean",
                         "minecraft:beach",
-                        "minecraft:snowy_beach"
+                        "minecraft:snowy_beach",
+                        "grandeur:gravel_beach",
+                        "grandeur:archipelago"
                       ]
                     },
                     "then_run": {
@@ -2079,7 +2124,11 @@
                     "if_true": {
                       "type": "minecraft:biome",
                       "biome_is": [
-                        "minecraft:desert"
+                        "minecraft:desert",
+                        "grandeur:desert",
+                        "grandeur:oasis",
+                        "grandeur:desert_hills",
+                        "grandeur:dunes"
                       ]
                     },
                     "then_run": {

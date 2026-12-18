@@ -2,7 +2,7 @@ plugins {
     // see https://fabricmc.net/develop/ for new versions
     id 'fabric-loom' version '1.7-SNAPSHOT' apply false
     // see https://projects.neoforged.net/neoforged/moddevgradle for new versions
-    id 'net.neoforged.moddev' version '1.0.17' apply false
+    id 'net.neoforged.moddev' version '2.0.150' apply false
 }
 
 subprojects {
@@ -16,6 +16,9 @@ subprojects {
         from(rootProject.file("license.txt")) {
             rename { "${it}_${mod_name}" }
         }
+        from(rootProject.file("licenses/arboria-MIT.txt"))
+        from(rootProject.file("licenses/roadweaver-MIT.txt"))
+        from(rootProject.file("licenses/roadweaver-NOTICE.txt"))
         manifest {
             attributes([
                 'Specification-Title'     : mod_name,
@@ -36,6 +39,9 @@ subprojects {
         from(rootProject.file("license.txt")) {
             rename { "${it}_${mod_name}" }
         }
+        from(rootProject.file("licenses/arboria-MIT.txt"))
+        from(rootProject.file("licenses/roadweaver-MIT.txt"))
+        from(rootProject.file("licenses/roadweaver-NOTICE.txt"))
     }
 
     repositories {
@@ -61,6 +67,7 @@ subprojects {
             "fapi_version": fapi_version,
             "fabric_loader_version": fabric_loader_version,
             "lithostitched_version": lithostitched_version,
+            "cloth_config_version": cloth_config_version,
             "mod_name": mod_name,
             "mod_author": mod_author,
             "mod_id": mod_id,
@@ -72,7 +79,7 @@ subprojects {
             "update_changelog": update_changelog
         ]
 
-        filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/neoforge.mods.toml', '*.mixins.json']) {
+        filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/neoforge.mods.toml', 'tectonic*.mixins.json']) {
             expand expandProps
         }
         inputs.properties(expandProps)

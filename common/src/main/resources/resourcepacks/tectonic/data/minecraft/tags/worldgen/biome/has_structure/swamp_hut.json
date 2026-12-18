@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:marsh",
+    "grandeur:swamp",
+    "grandeur:pocosin",
+    "grandeur:bog"
+  ]
+}

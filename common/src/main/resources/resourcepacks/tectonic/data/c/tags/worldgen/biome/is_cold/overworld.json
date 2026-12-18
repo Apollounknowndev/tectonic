@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:boreal_forest",
+    "grandeur:redwood_forest",
+    "grandeur:temperate_rainforest",
+    "grandeur:steppe",
+    "grandeur:gravel_mountains",
+    "grandeur:montane_forest",
+    "grandeur:tundra",
+    "grandeur:glacial_spires",
+    "grandeur:alpine_slopes",
+    "grandeur:alpine_grove",
+    "grandeur:diorite_cliffs",
+    "grandeur:frozen_forest",
+    "grandeur:frozen_fjord"
+  ]
+}

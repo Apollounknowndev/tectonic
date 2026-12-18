@@ -3,43 +3,50 @@
   "argument": {
     "type": "minecraft:cache_2d",
     "argument": {
-      "type": "minecraft:spline",
-      "spline": {
-        "coordinate": {
-          "type": "minecraft:flat_cache",
-          "argument": {
-            "type": "minecraft:shifted_noise",
-            "noise": "tectonic:parameter/continentalness",
-            "xz_scale": 0.25,
-            "y_scale": 0,
-            "shift_x": "minecraft:shift_x",
-            "shift_y": 0,
-            "shift_z": "minecraft:shift_z"
-          }
-        },
-        "points": [
-          {
-            "location": -1.05,
-            "derivative": 0.2,
-            "value": -1.2
+      "type": "tectonic:edge_ocean",
+      "argument": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": {
+            "type": "minecraft:flat_cache",
+            "argument": {
+              "type": "minecraft:shifted_noise",
+              "noise": "tectonic:parameter/continentalness",
+              "xz_scale": 0.25,
+              "y_scale": 0,
+              "shift_x": "minecraft:shift_x",
+              "shift_y": 0,
+              "shift_z": "minecraft:shift_z"
+            }
           },
-          {
-            "location": -0.7,
-            "derivative": 0.2,
-            "value": -0.95
-          },
-          {
-            "location": -0.05,
-            "derivative": 1.8,
-            "value": -0.19
-          },
-          {
-            "location": 1,
-            "derivative": 1.2,
-            "value": 1
-          }
-        ]
-      }
+          "points": [
+            {
+              "location": -1.05,
+              "derivative": 0.2,
+              "value": -1.2
+            },
+            {
+              "location": -0.7,
+              "derivative": 0.2,
+              "value": -0.95
+            },
+            {
+              "location": -0.05,
+              "derivative": 1.8,
+              "value": -0.19
+            },
+            {
+              "location": 1,
+              "derivative": 1.2,
+              "value": 1
+            }
+          ]
+        }
+      },
+      "falloff_fraction": 0.12,
+      "min_falloff": 64,
+      "max_falloff": 512,
+      "ocean_value": -0.75
     }
   }
 }

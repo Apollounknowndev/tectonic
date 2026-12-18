@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:steppe",
+    "grandeur:gravel_mountains",
+    "grandeur:montane_forest",
+    "grandeur:chaparrals"
+  ]
+}

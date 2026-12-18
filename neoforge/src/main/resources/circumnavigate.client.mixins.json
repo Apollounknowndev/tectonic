@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "com.fexl.circumnavigate.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ClientToServerListener",
+    "OptionsMixin",
+    "SectionOcclusionGraphMixin",
+    "debug.ChunkBorderRendererMixin",
+    "debug.DebugRendererMixin",
+    "debug.DebugScreenOverlayMixin",
+    "debug.KeyboardHandlerMixin",
+    "worldInit.ClientLevelMixin",
+    "worldInit.ConnectionMixin",
+    "worldInit.CreateWorldScreenMixin",
+    "worldInit.WorldTabMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+	}
+}

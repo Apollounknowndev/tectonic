@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:tundra",
+    "grandeur:glacial_spires",
+    "grandeur:alpine_slopes",
+    "grandeur:alpine_grove",
+    "grandeur:frozen_fjord",
+    "grandeur:frozen_forest"
+  ]
+}

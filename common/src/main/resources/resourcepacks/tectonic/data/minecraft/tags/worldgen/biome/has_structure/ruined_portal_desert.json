@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:desert",
+    "grandeur:oasis",
+    "grandeur:desert_hills",
+    "grandeur:dunes"
+  ]
+}

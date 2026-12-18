@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:marsh",
+    "grandeur:swamp",
+    "grandeur:pocosin",
+    "grandeur:bog",
+    "grandeur:tropical_mire",
+    "grandeur:mangrove_moors",
+    "grandeur:tropical_rainforest",
+    "grandeur:jagged_jungle",
+    "grandeur:bamboo_grove",
+    "grandeur:sparse_rainforest",
+    "grandeur:gravel_beach",
+    "grandeur:archipelago"
+  ]
+}

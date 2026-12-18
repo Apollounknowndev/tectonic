@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "grandeur:glacial_spires",
+    "grandeur:savanna",
+    "grandeur:shrubland",
+    "grandeur:tundra",
+    "grandeur:grasslands",
+    "grandeur:pumpkin_pastures"
+  ]
+}

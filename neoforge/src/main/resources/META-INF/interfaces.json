@@ -1,0 +1,7 @@
+{
+  "net/minecraft/server/level/ServerPlayer": ["com/fexl/circumnavigate/injected/ServerPlayerInjector"],
+  "net/minecraft/world/level/Level": ["com/fexl/circumnavigate/injected/DimensionTransformerInjector"],
+  "net/minecraft/world/level/BlockGetter": ["com/fexl/circumnavigate/injected/DimensionTransformerInjector", "com/fexl/circumnavigate/injected/IsClientSideInjector"],
+  "net/minecraft/world/level/LevelReader": ["com/fexl/circumnavigate/injected/DimensionTransformerInjector"],
+  "net/minecraft/world/level/lighting/DynamicGraphMinFixedPoint": ["com/fexl/circumnavigate/injected/DimensionTransformerInjector"]
+}

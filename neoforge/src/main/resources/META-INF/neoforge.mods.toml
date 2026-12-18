@@ -17,10 +17,30 @@ config = "${mod_id}.mixins.json"
 [[mixins]]
 config = "${mod_id}.neoforge.mixins.json"
 
+# Merged from Circumnavigate (AGPL-3.0, Famro Fexl)
+[[mixins]]
+config = "circumnavigate.mixins.json"
+
+[[mixins]]
+config = "circumnavigate.compat.mixins.json"
+
+[[mixins]]
+config = "circumnavigate.client.mixins.json"
+
+[[mixins]]
+config = "circumnavigate.compat.client.mixins.json"
+
+# Merged from RoadWeaver (MIT, shiroha-233)
+[[mixins]]
+config = "roadweaver.mixins.json"
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
+
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type="required"
-versionRange = "[21.1.12,)"
+versionRange = "[21.1.268,)"
 ordering = "NONE"
 side = "BOTH"
 
@@ -37,3 +57,11 @@ type="required"
 versionRange = "[1.4,)"
 ordering = "NONE"
 side = "BOTH"
+
+# RoadWeaver's config screens; bundled jar-in-jar
+[[dependencies.${mod_id}]]
+modId = "cloth_config"
+type="required"
+versionRange = "[${cloth_config_version},)"
+ordering = "NONE"
+side = "CLIENT"
