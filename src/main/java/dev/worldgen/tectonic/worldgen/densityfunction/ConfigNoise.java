@@ -67,12 +67,12 @@ public record ConfigNoise(Holder<NormalNoise> noise, DensityFunction shiftX, Den
             try (ScopedDensityBuffer shiftZBuffer = context.acquireBuffer(volume)) {
                 this.shiftZ.sampleVolume(context, shiftZBuffer, volume);
                 int index = 0;
+	            
+	            for(int x = 0; x < volume.sizeX(); ++x) {
+		            double baseNoiseX = (double)volume.blockX(x) * this.scale;
                 
-                for(int z = 0; z < volume.sizeZ(); ++z) {
-                    double baseNoiseZ = (double)volume.blockZ(z) * this.scale;
-                    
-                    for(int x = 0; x < volume.sizeX(); ++x) {
-                        double baseNoiseX = (double)volume.blockX(x) * this.scale;
+                    for(int z = 0; z < volume.sizeZ(); ++z) {
+                        double baseNoiseZ = (double)volume.blockZ(z) * this.scale;
                         
                         for(int y = 0; y < volume.sizeY(); ++y) {
                             double noiseX = baseNoiseX + (double)outputBuffer.get(index);
@@ -101,13 +101,13 @@ public record ConfigNoise(Holder<NormalNoise> noise, DensityFunction shiftX, Den
             try (ScopedDensityBuffer shiftZBuffer = context.acquireBuffer(volume)) {
                 this.shiftZ.sampleVolume(context, shiftZBuffer, volume);
                 int index = 0;
+	            
+	            for(int x = 0; x < volume.sizeX(); ++x) {
+		            double baseNoiseX = volume.blockX(x);
                 
-                for(int z = 0; z < volume.sizeZ(); ++z) {
-                    double baseNoiseZ = volume.blockZ(z);
-                    
-                    for(int x = 0; x < volume.sizeX(); ++x) {
-                        double baseNoiseX = volume.blockX(x);
-                        
+	                for(int z = 0; z < volume.sizeZ(); ++z) {
+	                    double baseNoiseZ = volume.blockZ(z);
+						
                         for(int y = 0; y < volume.sizeY(); ++y) {
                             double noiseX = (baseNoiseX + (double)outputBuffer.get(index)) * this.scale;
                             double noiseZ = (baseNoiseZ + (double)shiftZBuffer.get(index)) * this.scale;

@@ -21,8 +21,8 @@
           <set>
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/buildSrc" />
-            <option value="$PROJECT_DIR$/versions/26.3-fabric" />
-            <option value="$PROJECT_DIR$/versions/26.3-neoforge" />
+            <option value="$PROJECT_DIR$/versions/26.4-fabric" />
+            <option value="$PROJECT_DIR$/versions/26.4-neoforge" />
           </set>
         </option>
         <option name="resolveExternalAnnotations" value="true" />

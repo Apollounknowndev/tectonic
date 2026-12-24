@@ -1,7 +1,17 @@
 {
-  "type": "minecraft:interpolated",
-  "cell_size_xz": 4,
-  "cell_size_y": 4,
+  "type": "minecraft:upscale",
+  "x": {
+    "mode": "interpolate_linear",
+    "cell_size": 4
+  },
+  "z": {
+    "mode": "interpolate_linear",
+    "cell_size": 4
+  },
+  "y": {
+    "mode": "interpolate_linear",
+    "cell_size": 4
+  },
   "input": {
     "type": "minecraft:max",
     "left": {

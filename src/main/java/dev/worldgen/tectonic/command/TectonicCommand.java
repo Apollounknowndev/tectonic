@@ -6,6 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import dev.worldgen.lithostitched.api.worldgen.util.DensityFunctionWrapper;
 import dev.worldgen.tectonic.Tectonic;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -46,7 +47,7 @@ public class TectonicCommand {
         addTarget(locate, "atoll", LocateTargets.ATOLL, () -> true);
 
         dispatcher.register(
-            literal("tectonic").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            literal("tectonic").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(literal("debug").executes(TectonicCommand::debugOutput))
             .then(locate)
         );
@@ -151,7 +152,7 @@ public class TectonicCommand {
             return null;
         }
         NoiseGeneratorSettings settings = generator.generatorSettings().value();
-	    return RandomState.create(level.registryAccess().lookupOrThrow(Registries.NOISE), level.getSeed(), settings);
+	    return RandomState.createForTesting(level.registryAccess().lookupOrThrow(Registries.NOISE), level.getSeed(), settings);
     }
 
     private static void message(CommandSourceStack source, Component message) {

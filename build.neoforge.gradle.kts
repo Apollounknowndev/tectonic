@@ -80,6 +80,7 @@ tasks {
             register("sources", "mod.sources")
             register("version", "mod.version")
             register("minecraft", "mod.mc_compat")
+            register("lithostitched", sc.properties["mod.lithostitched_compat"])
         }
 
         filesMatching("META-INF/neoforge.mods.toml") { expand(props) }

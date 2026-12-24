@@ -104,19 +104,11 @@ public class PresetSelectorScreen extends Screen {
                 PresetSelectorScreen.this.onClose();
             }
             
-            //? if >=26.1 {
             @Override
-            public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovering, float partialTick) {
+            public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovering) {
                 this.widget.setY(this.getY());
-                this.widget.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+                this.widget.extractRenderState(guiGraphics);
             }
-            //? } else {
-            /*@Override
-            public void render(GuiGraphicsExtractor guiGraphics, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean hovering, float partialTick) {
-                this.widget.setY(top);
-                this.widget.render(guiGraphics, mouseX, mouseY, partialTick);
-            }
-            *///? }
 
             public List<? extends GuiEventListener> children() {
                 return List.of(this.widget);

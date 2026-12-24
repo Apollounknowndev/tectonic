@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
@@ -23,8 +24,8 @@ public record HeightStabilizedCount(VerticalAnchor maxY, float countPerSection, 
 	
 	@Override
 	public void modify(PlacementContext context, RandomSource random, BlockPos origin, Consumer<BlockPos> output) {
-		int maxY = this.maxY.resolveY(context);
-		int minY = context.getMinGenY();
+		int maxY = this.maxY.resolveY(context.verticalAnchorContext());
+		int minY = context.getMinY();
 		int spanY = maxY - minY;
 		int count = (int) Math.ceil((spanY / 16f) * this.countPerSection);
 		List<BlockPos> positions = new ArrayList<>();
@@ -34,6 +35,11 @@ public record HeightStabilizedCount(VerticalAnchor maxY, float countPerSection, 
 		}
 		
 		positions.forEach(output);
+	}
+	
+	@Override
+	public InclusiveRange<Integer> modifyXzDomain(InclusiveRange<Integer> inputDomain) {
+		return inputDomain;
 	}
 	
 	@Override

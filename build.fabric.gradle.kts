@@ -100,6 +100,7 @@ tasks {
             register("sources", "mod.sources")
             register("version", "mod.version")
             register("minecraft", "mod.mc_compat")
+            register("lithostitched", "mod.lithostitched_compat")
         }
 
         filesMatching("fabric.mod.json") { expand(props) }

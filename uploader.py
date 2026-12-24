@@ -8,7 +8,7 @@ import json
 MOD_ID = "tectonic"
 MOD_VERSION = "3.1.0+beta3"
 CHANGELOG = """
-- Fix crashing with the newest Lithostitched release.
+- Fix crashing with Lithostitched 2.0.8.
 """
 UPLOAD_VERSIONS = [
     ("fabric", "26.3"),

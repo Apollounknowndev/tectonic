@@ -13,7 +13,7 @@
     "BiomeMixin",
     "BlendingDataMixin",
     "ChunkAccessMixin",
-    "ChunkDataMixin",
+    "SerializableChunkDataMixin",
     "DimensionTypeAccessor",
     "HeightmapMixin",
     "IOWorkerMixin",
