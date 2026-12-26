@@ -9,7 +9,7 @@
       "right": "tectonic:__constants/max_offset"
     }
   },
-  "lower_bound": -64,
+  "lower_bound": -2048,
   "cell_height": 8,
   "density": {
     "type": "minecraft:add",
