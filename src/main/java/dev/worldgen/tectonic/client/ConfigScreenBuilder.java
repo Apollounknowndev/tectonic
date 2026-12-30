@@ -79,7 +79,10 @@ public class ConfigScreenBuilder {
 		
 		helper.spacer();
 		alignLeft(helper.singleLineText("islands")).format(ChatFormatting.BOLD).addBig();
-		helper.booleanButton("islands_enabled", _ -> {}, true).withTooltip(ENABLED).format(ChatFormatting.GRAY).modifyWidget(b -> b.active = false).addBig();
+		helper.booleanButton("volcanoes", value -> islands.volcanoes = value, islands.volcanoes).withTooltip(VOLCANOES).addSmall();
+		helper.booleanButton("calderas", value -> islands.calderas = value, islands.calderas).withTooltip(CALDERAS).addSmall();
+		helper.booleanButton("atolls", value -> islands.atolls = value, islands.atolls).withTooltip(ATOLLS).addSmall();
+		helper.booleanButton("mushroom_islands", value -> islands.mushroomIslands = value, islands.mushroomIslands).withTooltip(MUSHROOM_ISLANDS).addSmall();
 		helper.intSlider("average_distance", 640, 4096, 128, value -> islands.averageDistance = value.intValue(), islands.averageDistance).withTooltip(AVERAGE_DISTANCE).addBig();
 		
 		helper.spacer();

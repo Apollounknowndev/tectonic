@@ -49,7 +49,7 @@ dependencies {
     modImplementation("maven.modrinth:apollib:${property("deps.apollib")}")
 
     modImplementation("maven.modrinth:lithostitched:${property("deps.lithostitched")}")
-    //modImplementation("maven.modrinth:terralith:aGE3hYAA")
+    modImplementation("maven.modrinth:clifftree:YC5Gxf9y")
 
     modImplementation("com.terraformersmc:modmenu:${property("deps.mod_menu")}")
 }

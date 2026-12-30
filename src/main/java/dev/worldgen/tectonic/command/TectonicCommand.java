@@ -5,6 +5,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import dev.worldgen.lithostitched.api.worldgen.util.DensityFunctionWrapper;
 import dev.worldgen.tectonic.Tectonic;
+import dev.worldgen.tectonic.config.ConfigState;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
@@ -26,6 +27,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 import java.util.Map;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 import static net.minecraft.commands.Commands.literal;
@@ -33,18 +35,20 @@ import static net.minecraft.commands.Commands.literal;
 public class TectonicCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         LiteralArgumentBuilder<CommandSourceStack> locate = literal("locate");
-        addTarget(locate, "mountain_range", LocateTargets.MOUNTAIN_RANGE, () -> true);
-        addTarget(locate, "underground_river", LocateTargets.UNDERGROUND_RIVER, () -> Tectonic.CONFIG.getState().continents.undergroundRivers);
-        addTarget(locate, "jungle_pillars", LocateTargets.JUNGLE_PILLARS, () -> Tectonic.CONFIG.getState().continents.junglePillars);
-        addTarget(locate, "rolling_hills", LocateTargets.ROLLING_HILLS, () -> Tectonic.CONFIG.getState().continents.rollingHills);
-        addTarget(locate, "badlands_canyon", LocateTargets.BADLANDS_CANYON, () -> true);
-        addTarget(locate, "badlands_plateaus", LocateTargets.BADLANDS_PLATEAUS, () -> true);
-        addTarget(locate, "desert_dunes", LocateTargets.DESERT_DUNES, () -> true);
-        addTarget(locate, "cherry_valley", LocateTargets.CHERRY_VALLEY, () -> true);
-        addTarget(locate, "volcano_standalone", LocateTargets.VOLCANO_STANDALONE, () -> true);
-        addTarget(locate, "volcano_jungle", LocateTargets.VOLCANO_JUNGLE, () -> true);
-        addTarget(locate, "caldera", LocateTargets.CALDERA, () -> true);
-        addTarget(locate, "atoll", LocateTargets.ATOLL, () -> true);
+        addTarget(locate, "mountain_range", LocateTargets.MOUNTAIN_RANGE, _ -> true);
+        addTarget(locate, "underground_river", LocateTargets.UNDERGROUND_RIVER, s -> s.continents.undergroundRivers);
+        addTarget(locate, "jungle_pillars", LocateTargets.JUNGLE_PILLARS, s -> s.continents.junglePillars);
+        addTarget(locate, "rolling_hills", LocateTargets.ROLLING_HILLS, s -> s.continents.rollingHills);
+        addTarget(locate, "badlands_canyon", LocateTargets.BADLANDS_CANYON, _ -> true);
+        addTarget(locate, "badlands_plateaus", LocateTargets.BADLANDS_PLATEAUS, _ -> true);
+        addTarget(locate, "desert_dunes", LocateTargets.DESERT_DUNES, _ -> true);
+        addTarget(locate, "cherry_valley", LocateTargets.CHERRY_VALLEY, _ -> true);
+        addTarget(locate, "volcano_standalone", LocateTargets.VOLCANO_STANDALONE, s -> s.islands.volcanoes);
+        addTarget(locate, "volcano_jungle", LocateTargets.VOLCANO_JUNGLE, s -> s.islands.volcanoes);
+        addTarget(locate, "caldera", LocateTargets.CALDERA, s -> s.islands.calderas);
+        addTarget(locate, "atoll", LocateTargets.ATOLL, s -> s.islands.atolls);
+        addTarget(locate, "mushroom_a", LocateTargets.MUSHROOM_A, s -> s.islands.mushroomIslands);
+        addTarget(locate, "mushroom_b", LocateTargets.MUSHROOM_B, s -> s.islands.mushroomIslands);
 
         dispatcher.register(
             literal("tectonic").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
@@ -53,7 +57,7 @@ public class TectonicCommand {
         );
     }
     
-    private static void addTarget(LiteralArgumentBuilder<CommandSourceStack> locate, String name, Map<String, InclusiveRange<Double>> target, Supplier<Boolean> enabled) {
+    private static void addTarget(LiteralArgumentBuilder<CommandSourceStack> locate, String name, Map<String, InclusiveRange<Double>> target, Predicate<ConfigState> enabled) {
         locate.then(literal(name).executes(context -> locate(context, name, target, enabled)));
     }
 
@@ -83,13 +87,13 @@ public class TectonicCommand {
         return 1;
     }
 
-    private static int locate(CommandContext<CommandSourceStack> context, String name, Map<String, InclusiveRange<Double>> targets, Supplier<Boolean> enabled) {
+    private static int locate(CommandContext<CommandSourceStack> context, String name, Map<String, InclusiveRange<Double>> targets, Predicate<ConfigState> enabled) {
         CommandSourceStack source = context.getSource();
         ServerLevel level = source.getLevel();
         BlockPos origin = BlockPos.containing(source.getPosition());
         HolderLookup.RegistryLookup<DensityFunction> registry = level.registryAccess().lookupOrThrow(Registries.DENSITY_FUNCTION);
 
-        if (!enabled.get()) {
+        if (!enabled.test(Tectonic.CONFIG.getState())) {
             failure(source, "Tectonic terrain feature " + name + " is not enabled.");
             return 0;
         }
@@ -130,7 +134,7 @@ public class TectonicCommand {
         message(source, Component.translatableWithFallback(
             "command.tectonic.locate_failed",
             "Couldn't find " + name + " within a 25,000 block radius."
-        ));
+        ).withColor(TextColor.RED));
         return 0;
     }
 
@@ -258,23 +262,33 @@ public class TectonicCommand {
         Map<String, InclusiveRange<Double>> VOLCANO_STANDALONE = Map.of(
             "noise/raw_continents", range(-64, -0.5),
             "noise/island/center_distance", range(0, 64),
-            "noise/island/selector", range(0, 0.5)
+            "noise/island/selector", range(0, 0.3)
         );
         Map<String, InclusiveRange<Double>> CALDERA = Map.of(
             "noise/raw_continents", range(-64, -0.5),
             "noise/island/center_distance", range(0, 64),
-            "noise/island/selector", range(0.5, 1)
+            "noise/island/selector", range(0.3, 0.6)
         );
         Map<String, InclusiveRange<Double>> VOLCANO_JUNGLE = Map.of(
             "noise/raw_continents", range(-64, -0.5),
             "noise/island/center_distance", range(0, 64),
-            "noise/island/selector", range(1, 1.5)
+            "noise/island/selector", range(1, 1.3)
         );
         Map<String, InclusiveRange<Double>> ATOLL = Map.of(
             "noise/raw_continents", range(-64, -0.5),
             "noise/island/center_distance", range(0, 64),
-            "noise/island/selector", range(1.5, 2)
+            "noise/island/selector", range(1.3, 1.6)
         );
+	    Map<String, InclusiveRange<Double>> MUSHROOM_A = Map.of(
+		    "noise/raw_continents", range(-64, -0.5),
+		    "noise/island/center_distance", range(0, 64),
+		    "noise/island/selector", range(0.6, 1)
+	    );
+	    Map<String, InclusiveRange<Double>> MUSHROOM_B = Map.of(
+		    "noise/raw_continents", range(-64, -0.5),
+		    "noise/island/center_distance", range(0, 64),
+		    "noise/island/selector", range(1.6, 2)
+	    );
 
         private static InclusiveRange<Double> range(double min, double max) {
             return new InclusiveRange<>(min, max);

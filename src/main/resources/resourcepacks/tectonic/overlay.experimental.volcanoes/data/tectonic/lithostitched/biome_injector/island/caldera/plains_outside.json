@@ -7,7 +7,7 @@
       "min_inclusive": -64,
       "max_inclusive": -0.5
     },
-    "tectonic:noise/island/selector": [0.5, 1],
+    "tectonic:noise/island/selector": [0.3, 0.6],
     "tectonic:noise/island/center_distance": {
       "min_inclusive": 208,
       "max_inclusive": 256

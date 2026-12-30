@@ -110,7 +110,6 @@ public class ConfigState implements ApollibCopyable<ConfigState> {
 
     public boolean test(String key) {
         return switch (key) {
-            case "disable_islands" -> !this.islands.enabled && this.continents.oceanOffset < -0.49;
             case "increased_height" -> this.globalTerrain.heightLimits.maxY > 320;
             case "ultrasmooth" -> this.globalTerrain.ultrasmooth;
             case "remove_frozen_ocean_ice" -> this.oceans.removeFrozenOceanIce;
@@ -150,7 +149,10 @@ public class ConfigState implements ApollibCopyable<ConfigState> {
                 this.continents.junglePillars
             ),
             new Islands(
-                this.islands.enabled,
+                this.islands.volcanoes,
+                this.islands.calderas,
+                this.islands.atolls,
+                this.islands.mushroomIslands,
                 this.islands.averageDistance
             ),
             new Oceans(
@@ -284,20 +286,32 @@ public class ConfigState implements ApollibCopyable<ConfigState> {
     }
 
     public static class Islands {
-        public static final boolean ENABLED = true;
+        public static final boolean VOLCANOES = true;
+        public static final boolean CALDERAS = true;
+        public static final boolean ATOLLS = true;
+        public static final boolean MUSHROOM_ISLANDS = true;
         public static final int AVERAGE_DISTANCE = 1536;
 
-        public static final Islands DEFAULT = new Islands(ENABLED, AVERAGE_DISTANCE);
+        public static final Islands DEFAULT = new Islands(VOLCANOES, CALDERAS, ATOLLS, MUSHROOM_ISLANDS, AVERAGE_DISTANCE);
         public static final Codec<Islands> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.BOOL.fieldOf("enabled").orElse(ENABLED).forGetter(islands -> islands.enabled),
+            Codec.BOOL.fieldOf("volcanoes").orElse(VOLCANOES).forGetter(islands -> islands.volcanoes),
+            Codec.BOOL.fieldOf("calderas").orElse(CALDERAS).forGetter(islands -> islands.calderas),
+            Codec.BOOL.fieldOf("atolls").orElse(ATOLLS).forGetter(islands -> islands.atolls),
+            Codec.BOOL.fieldOf("mushroom_islands").orElse(MUSHROOM_ISLANDS).forGetter(islands -> islands.mushroomIslands),
             commented(Codec.intRange(640, Integer.MAX_VALUE), "average_distance", "The average distance between two islands, measured in blocks. The minimum distance is always 640 blocks.").orElse(AVERAGE_DISTANCE).forGetter(islands -> islands.averageDistance)
         ).apply(instance, Islands::new));
 
-        public boolean enabled;
+        public boolean volcanoes;
+        public boolean calderas;
+        public boolean atolls;
+        public boolean mushroomIslands;
         public int averageDistance;
 
-        public Islands(boolean enabled, int averageDistance) {
-            this.enabled = enabled;
+        public Islands(boolean volcanoes, boolean calderas, boolean atolls, boolean mushroomIslands, int averageDistance) {
+            this.volcanoes = volcanoes;
+            this.calderas = calderas;
+            this.atolls = atolls;
+            this.mushroomIslands = mushroomIslands;
             this.averageDistance = averageDistance;
         }
     }

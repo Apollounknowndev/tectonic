@@ -4,10 +4,43 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e6fc932f-5978-4149-85c7-92e2286193c4" name="Changes" comment="Barebones 26.4 port">
+    <list default="true" id="e6fc932f-5978-4149-85c7-92e2286193c4" name="Changes" comment="Fix superdeep oceans">
+      <change afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/compat/ForeignBiomes.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/lithostitched/TectonicLithostitched.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/mushroom/a.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/mushroom/b.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/density_function/terrain_spline/offset/island/mushroom.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/data/minecraft/worldgen/density_function/overworld/preliminary_surface_level.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/data/minecraft/worldgen/density_function/overworld/preliminary_surface_level.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/minecraft/worldgen/density_function/overworld/preliminary_surface_level.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/minecraft/worldgen/density_function/overworld/preliminary_surface_level.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.fabric.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.fabric.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/Tectonic.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/Tectonic.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/client/ConfigScreenBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/client/ConfigScreenBuilder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/command/TectonicCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/command/TectonicCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/config/ConfigState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/config/ConfigState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/tectonic/config/NewConfigState.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/tectonic/lang/en_us.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/tectonic/lang/en_us.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/fabric.mod.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/fabric.mod.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/pack.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/pack.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/data/tectonic/lithostitched/worldgen_modifier/remove_islands.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/atoll/island.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/atoll/island.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/atoll/lagoon.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/atoll/lagoon.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/caldera/ocean.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/caldera/ocean.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/caldera/plains_inside.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/caldera/plains_inside.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/caldera/plains_outside.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/caldera/plains_outside.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/caldera/stony_peaks.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/caldera/stony_peaks.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/volcano_jungle/crater.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/volcano_jungle/crater.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/volcano_jungle/island.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/volcano_jungle/island.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/volcano_jungle/jungle.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/volcano_jungle/jungle.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/volcano_standalone/crater.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/volcano_standalone/crater.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/volcano_standalone/island.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/lithostitched/biome_injector/island/volcano_standalone/island.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/biome/volcanic_crater.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/biome/volcanic_crater.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/biome/volcanic_island.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/biome/volcanic_island.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/density_function/terrain_spline/jaggedness/islands.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/density_function/terrain_spline/jaggedness/islands.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/density_function/terrain_spline/offset/islands.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/density_function/terrain_spline/offset/islands.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.terratonic/data/tectonic/worldgen/density_function/terrain_spline/factor/islands.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.terratonic/data/tectonic/worldgen/density_function/terrain_spline/offset/islands.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.terratonic/data/tectonic/worldgen/noise/island_temperature.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/overlay.terratonic/pack.mcmeta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/pack.mcmeta" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/resourcepacks/tectonic/pack.mcmeta" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -131,7 +164,7 @@
     &quot;git-widget-placeholder&quot;: &quot;stonecutter&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/ldglo/Documents/Github/tectonic/26.3/src/main/resources/resourcepacks/tectonic/overlay.experimental.volcanoes/data/tectonic/worldgen/feature/volcano&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/ldglo/Documents/Github/tectonic/26.3/src/main/resources&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
@@ -146,11 +179,11 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\ldglo\Documents\Github\tectonic\26.3\src\main\resources" />
+      <recent name="C:\Users\ldglo\Documents\Github\tectonic\26.3\src\main\resources\resourcepacks\tectonic\overlay.experimental.volcanoes\data\tectonic\lithostitched\biome_injector\island\mushroom" />
       <recent name="C:\Users\ldglo\Documents\Github\tectonic\26.3\src\main\resources\resourcepacks\tectonic\overlay.experimental.volcanoes\data\tectonic\worldgen\feature\volcano" />
       <recent name="C:\Users\ldglo\Documents\Github\tectonic\26.3\src\main\resources\resourcepacks\tectonic\overlay.experimental.volcanoes\data\tectonic\worldgen\placed_feature\volcano" />
       <recent name="C:\Users\ldglo\Documents\Github\tectonic\26.3\src\main\java\dev\worldgen\tectonic\worldgen" />
-      <recent name="C:\Users\ldglo\Documents\Github\tectonic\26.3\src\main\resources\resourcepacks\tectonic\overlay.experimental.volcanoes\data\minecraft\worldgen\density_function\overworld" />
-      <recent name="C:\Users\ldglo\Documents\Github\tectonic\26.3\src\main\resources\resourcepacks\tectonic" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\ldglo\Documents\Github\tectonic\26.3\src\main\resources\resourcepacks\tectonic\overlay.experimental.volcanoes\data\tectonic\worldgen\material_rule\biome_surface" />
@@ -341,8 +374,6 @@
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="Application.26.4-neoforge - Client" />
-      <item itemvalue="Application.26.4-neoforge - Server" />
       <item itemvalue="Application.21.1-neoforge - Client" />
       <item itemvalue="Application.21.1-neoforge - Server" />
       <item itemvalue="Application.26.1-neoforge - Client" />
@@ -351,18 +382,20 @@
       <item itemvalue="Application.26.2-neoforge - Server" />
       <item itemvalue="Application.26.3-neoforge - Client" />
       <item itemvalue="Application.26.3-neoforge - Server" />
+      <item itemvalue="Application.26.4-neoforge - Client" />
+      <item itemvalue="Application.26.4-neoforge - Server" />
       <item itemvalue="Gradle.Switch to 26.4-fabric" />
       <item itemvalue="Gradle.Switch to 26.4-neoforge" />
-      <item itemvalue="Gradle.Minecraft Client (:26.4-fabric)" />
-      <item itemvalue="Gradle.Minecraft Server (:26.4-fabric)" />
       <item itemvalue="Gradle.Minecraft Client (:21.1-fabric)" />
       <item itemvalue="Gradle.Minecraft Client (:26.1-fabric)" />
       <item itemvalue="Gradle.Minecraft Client (:26.2-fabric)" />
       <item itemvalue="Gradle.Minecraft Client (:26.3-fabric)" />
+      <item itemvalue="Gradle.Minecraft Client (:26.4-fabric)" />
       <item itemvalue="Gradle.Minecraft Server (:21.1-fabric)" />
       <item itemvalue="Gradle.Minecraft Server (:26.1-fabric)" />
       <item itemvalue="Gradle.Minecraft Server (:26.2-fabric)" />
       <item itemvalue="Gradle.Minecraft Server (:26.3-fabric)" />
+      <item itemvalue="Gradle.Minecraft Server (:26.4-fabric)" />
       <item itemvalue="Gradle.stonecutter [build]" />
       <item itemvalue="Gradle.tectonic [&quot;Set active project to 26.2-fabric&quot;]" />
       <item itemvalue="Gradle.tectonic [clean]" />
@@ -487,7 +520,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798150257837</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="Fix superdeep oceans">
+      <option name="closed" value="true" />
+      <created>1798328487112</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1798328487112</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -503,6 +544,7 @@
     <MESSAGE value="Add ores under volcanoes, island distance config option" />
     <MESSAGE value="Fix Lithostitched 2.0.8 compat" />
     <MESSAGE value="Barebones 26.4 port" />
-    <option name="LAST_COMMIT_MESSAGE" value="Barebones 26.4 port" />
+    <MESSAGE value="Fix superdeep oceans" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix superdeep oceans" />
   </component>
 </project>

@@ -31,8 +31,5 @@
     "minecraft": "${minecraft}",
     "apollib": ">=1.1.6",
     "lithostitched": "${lithostitched}"
-  },
-  "breaks": {
-    "terralith": "*"
   }
 }

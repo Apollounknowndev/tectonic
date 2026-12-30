@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:spline",
+  "spline": {
+    "coordinate": "tectonic:noise/island/center_distance",
+    "points": [
+      {
+        "location": 64,
+        "value": 0.1,
+        "derivative": 0
+      },
+      {
+        "location": 144,
+        "value": -0.035,
+        "derivative": -0.007
+      },
+      {
+        "location": 320,
+        "value": {
+          "coordinate": "tectonic:__constants/deep_ocean_depth",
+          "points": [
+            {
+              "location": 0,
+              "derivative": 1,
+              "value": 0
+            }
+          ]
+        },
+        "derivative": 0
+      }
+    ]
+  }
+}
