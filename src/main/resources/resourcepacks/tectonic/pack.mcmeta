@@ -18,20 +18,6 @@
       "\n"
     ]
   },
-  "overlays": {
-    "entries": [
-      {
-        "directory": "overlay.experimental.jungle_pillars",
-        "min_format": 129,
-        "max_format": 129
-      },
-      {
-        "directory": "overlay.experimental.volcanoes",
-        "min_format": 129,
-        "max_format": 129
-      }
-    ]
-  },
   "neoforge:overlays": {
     "entries": [
       {
@@ -59,18 +45,6 @@
         ]
       },
       {
-        "directory": "overlay.ultrasmooth",
-        "formats": [1, 999],
-        "min_format": 1,
-        "max_format": 999,
-        "neoforge:conditions": [
-          {
-            "type": "tectonic:config",
-            "key": "ultrasmooth"
-          }
-        ]
-      },
-      {
         "directory": "overlay.terratonic",
         "formats": [1, 999],
         "min_format": 1,
@@ -79,6 +53,18 @@
           {
             "type": "neoforge:mod_loaded",
             "modid": "terralith"
+          }
+        ]
+      },
+      {
+        "directory": "overlay.ultrasmooth",
+        "formats": [1, 999],
+        "min_format": 1,
+        "max_format": 999,
+        "neoforge:conditions": [
+          {
+            "type": "tectonic:config",
+            "key": "ultrasmooth"
           }
         ]
       }
@@ -101,19 +87,19 @@
         }
       },
       {
-        "directory": "overlay.ultrasmooth",
-        "condition": {
-          "condition": "tectonic:config",
-          "key": "ultrasmooth"
-        }
-      },
-      {
         "directory": "overlay.terratonic",
         "condition": {
           "condition": "fabric:all_mods_loaded",
           "values": [
             "terralith"
           ]
+        }
+      },
+      {
+        "directory": "overlay.ultrasmooth",
+        "condition": {
+          "condition": "tectonic:config",
+          "key": "ultrasmooth"
         }
       }
     ]

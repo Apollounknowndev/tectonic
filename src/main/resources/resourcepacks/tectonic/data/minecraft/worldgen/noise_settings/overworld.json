@@ -10,15 +10,15 @@
   "debug_functions": [
     {
       "function": "minecraft:overworld/final_density",
-      "label": "N"
+      "label": "Final Density"
     },
     {
       "function": "tectonic:terrain_spline/jaggedness/continents",
-      "label": "J"
+      "label": "Jaggedness"
     },
     {
       "function": "tectonic:terrain_spline/offset/final",
-      "label": "O"
+      "label": "Offset"
     }
   ],
   "default_block": "minecraft:stone",
@@ -44,7 +44,7 @@
   "spawn_target": [
     {
       "minecraft:overworld/continents": [
-        -0.11,
+        0.0,
         1.0
       ],
       "minecraft:overworld/erosion": [
@@ -66,7 +66,7 @@
     },
     {
       "minecraft:overworld/continents": [
-        -0.11,
+        0.0,
         1.0
       ],
       "minecraft:overworld/erosion": [
@@ -84,6 +84,20 @@
       "minecraft:overworld/vegetation": [
         -1.0,
         1.0
+      ]
+    },
+    {
+      "tectonic:noise/raw_continents": [
+        -2.0,
+        -0.5
+      ],
+      "tectonic:noise/island/selector": [
+        0.0,
+        2.0
+      ],
+      "tectonic:terrain_spline/offset/islands": [
+        0.05,
+        0.5
       ]
     }
   ]

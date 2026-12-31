@@ -8,7 +8,6 @@ import dev.worldgen.lithostitched.api.worldgen.densityfunction.cellular.ReturnTy
 import dev.worldgen.lithostitched.api.worldgen.modifier.WorldgenModifier;
 import dev.worldgen.tectonic.compat.ForeignBiomes;
 import it.unimi.dsi.fastutil.floats.FloatList;
-import net.minecraft.core.Holder;
 import net.minecraft.core.Holder.Reference;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;

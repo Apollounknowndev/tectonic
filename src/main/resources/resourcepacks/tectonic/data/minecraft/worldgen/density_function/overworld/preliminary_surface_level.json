@@ -41,12 +41,40 @@
                       {
                         "location": -0.9,
                         "derivative": 0,
-                        "value": -0.2
+                        "value": {
+                          "coordinate": "tectonic:noise/island/center_distance",
+                          "points": [
+                            {
+                              "location": 180,
+                              "derivative": 0,
+                              "value": -0.1
+                            },
+                            {
+                              "location": 320,
+                              "derivative": 0,
+                              "value": -0.2
+                            }
+                          ]
+                        }
                       },
                       {
                         "location": -0.4,
                         "derivative": 0,
-                        "value": -0.2
+                        "value": {
+                          "coordinate": "tectonic:noise/island/center_distance",
+                          "points": [
+                            {
+                              "location": 180,
+                              "derivative": 0,
+                              "value": -0.1
+                            },
+                            {
+                              "location": 320,
+                              "derivative": 0,
+                              "value": -0.2
+                            }
+                          ]
+                        }
                       },
                       {
                         "location": -0.3,

@@ -78,8 +78,37 @@ public interface ConfigPresets {
         ConfigState.Caves.DEFAULT,
         ConfigState.Experimental.DEFAULT
     );
-    
-    ConfigState OVERKILL = new ConfigState(
+	
+	ConfigState ALL_ISLANDS = new ConfigState(
+		ConfigState.MINOR_VERSION,
+		ConfigState.General.DEFAULT,
+		ConfigState.GlobalTerrain.DEFAULT,
+		new ConfigState.Continents(
+			-2f,
+			0.13f,
+			0.25f,
+			0.25f,
+			false,
+			false,
+			false,
+			0.0f,
+			false,
+			false
+		),
+		new ConfigState.Islands(
+			true, true, true, true,
+			1024
+		),
+		ConfigState.Oceans.DEFAULT,
+		new ConfigState.Biomes(
+			new NoiseState(0.4f, 1.3f, 0),
+			NoiseState.create()
+		),
+		ConfigState.Caves.DEFAULT,
+		ConfigState.Experimental.DEFAULT
+	);
+	
+	ConfigState OVERKILL = new ConfigState(
         ConfigState.MINOR_VERSION,
         new ConfigState.General(
             true,
@@ -119,6 +148,7 @@ public interface ConfigPresets {
         consumer.accept("large_biomes", ConfigPresets.LARGE_BIOMES, 0x88ff99);
         consumer.accept("deserted", ConfigPresets.DESERTED, 0xe2ca76);
         consumer.accept("frozen_wasteland", ConfigPresets.FROZEN_WASTELAND, 0xc1eaff);
+        consumer.accept("all_islands", ConfigPresets.ALL_ISLANDS, 0x67cdec);
         consumer.accept("overkill", ConfigPresets.OVERKILL, 0xEA6F6F);
     }
 }

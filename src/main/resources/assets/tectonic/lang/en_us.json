@@ -49,13 +49,13 @@
 
   "config.tectonic.islands": "Islands",
   "config.tectonic.option.volcanoes": "Volcanoes",
-  "config.tectonic.option.volcanoes.tooltip": "TODO",
+  "config.tectonic.option.volcanoes.tooltip": "Basalt, blackstone and magma make up these towering islands. In warmer areas, they'll spawn surrounded by jungles.",
   "config.tectonic.option.calderas": "Calderas",
-  "config.tectonic.option.calderas.tooltip": "TODO",
+  "config.tectonic.option.calderas.tooltip": "Oceans surrounded by steep plains and stony peaks.",
   "config.tectonic.option.atolls": "Atolls",
-  "config.tectonic.option.atolls.tooltip": "TODO",
+  "config.tectonic.option.atolls.tooltip": "Chill lagoons surrounded by a thin jungle island.",
   "config.tectonic.option.mushroom_islands": "Mushroom Islands",
-  "config.tectonic.option.mushroom_islands.tooltip": "TODO",
+  "config.tectonic.option.mushroom_islands.tooltip": "Vanilla's mushroom island biome on basic islands.",
   "config.tectonic.option.average_distance": "Avg. Distance Between Islands",
   "config.tectonic.option.average_distance.tooltip": "The average distance between two islands, measured in blocks.",
 
@@ -122,6 +122,7 @@
   "preset.tectonic.large_biomes": "Large Biomes",
   "preset.tectonic.deserted": "Deserted",
   "preset.tectonic.frozen_wasteland": "Frozen Wasteland",
+  "preset.tectonic.all_islands": "Oops! All Islands",
   "preset.tectonic.overkill": "Overkill",
   "preset.tectonic.overkill.dh": "i use distant horizons btw",
   "preset.tectonic.overkill.voxy": "i use voxy btw"
