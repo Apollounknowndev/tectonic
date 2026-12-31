@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:cache",
+    "input": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:blend_offset"
+        },
+        "right": {
+          "type": "minecraft:add",
+          "left": 1,
+          "right": {
+            "type": "minecraft:mul",
+            "left": -1,
+            "right": "tectonic:blend_alpha"
+          }
+        }
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:add",
+          "left": -0.5037500262260437,
+          "right": {
+            "type": "tectonic:config_clamp",
+            "input": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:mul",
+                "left": "tectonic:island_selector",
+                "right": "tectonic:terrain_spline/offset/islands"
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "left": "tectonic:continent_selector",
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:range_choice",
+                    "input": "tectonic:terrain_spline/offset/continents",
+                    "min_inclusive": 0,
+                    "max_exclusive": 64,
+                    "when_in_range": "tectonic:__constants/vertical_scale",
+                    "when_out_of_range": 1
+                  },
+                  "right": "tectonic:terrain_spline/offset/continents"
+                }
+              }
+            },
+            "min": "tectonic:__constants/min_offset",
+            "max": "tectonic:__constants/max_offset"
+          }
+        },
+        "right": "tectonic:blend_alpha"
+      }
+    }
+  }
+}

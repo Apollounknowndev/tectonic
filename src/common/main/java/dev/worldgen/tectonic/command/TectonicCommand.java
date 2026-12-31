@@ -3,30 +3,21 @@ package dev.worldgen.tectonic.command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import dev.worldgen.lithostitched.api.worldgen.densityfunction.SimpleContext;
-import dev.worldgen.lithostitched.api.worldgen.util.DensityFunctionWrapper;
-import dev.worldgen.lithostitched.mixin.common.RandomStateAccessor;
 import dev.worldgen.tectonic.Tectonic;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.*;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
-import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
-import net.minecraft.world.level.levelgen.RandomState;
 import net.msrandom.multiplatform.annotations.Expect;
 
 import java.util.Map;
 import java.util.function.Supplier;
+import java.util.function.ToDoubleBiFunction;
 
 import static net.minecraft.commands.Commands.*;
 
@@ -44,7 +35,7 @@ public class TectonicCommand {
         addTarget(locate, "cherry_valley", LocateTargets.CHERRY_VALLEY, () -> true);
 
         dispatcher.register(
-            literal("tectonic").requires(Tectonic::canRunCommand)
+            literal("tectonic").requires(Tectonic.commandPermission())
             .then(literal("debug").executes(TectonicCommand::debugOutput))
             .then(locate)
         );
@@ -56,24 +47,22 @@ public class TectonicCommand {
 
     private static int debugOutput(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        ServerLevel level = source.getLevel();
         BlockPos origin = BlockPos.containing(source.getPosition());
-        var dfRegistry = level.registryAccess().lookupOrThrow(Registries.DENSITY_FUNCTION);
         
-        DensityFunctionWrapper helper = getDensityFunctionWrapper(source);
-        if (helper == null) return 0;
+        var sampler = getSampler(source);
+        if (sampler == null) return 0;
 
         message(source, Component.literal("Tectonic debug info:"));
 
         message(source, getRegion(
-            get(dfRegistry.getOrThrow(key("noise/continent/erosion")), helper, origin),
-            get(dfRegistry.getOrThrow(key("noise/region_selector")), helper, origin)
+            get(sampler, "noise/continent/erosion", origin),
+            get(sampler, "noise/region_selector", origin)
         ));
 
         message(source, Component.translatableWithFallback(
             "command.tectonic.depth_cutoff",
             "Depth cutoff: %s",
-            get(dfRegistry.getOrThrow(key("__constants/cave/depth_cutoff")), helper, origin)
+            get(sampler, "__constants/cave/depth_cutoff", origin)
         ));
 
         return 1;
@@ -81,16 +70,14 @@ public class TectonicCommand {
 
     private static int locate(CommandContext<CommandSourceStack> context, String name, Map<String, InclusiveRange<Double>> targets, Supplier<Boolean> enabled) {
         CommandSourceStack source = context.getSource();
-        ServerLevel level = source.getLevel();
         BlockPos origin = BlockPos.containing(source.getPosition());
-        HolderLookup.RegistryLookup<DensityFunction> registry = level.registryAccess().lookupOrThrow(Registries.DENSITY_FUNCTION);
 
         if (!enabled.get()) {
             failure(source, "Tectonic terrain feature " + name + " is not enabled.");
             return 0;
         }
-        DensityFunctionWrapper wrapper = getDensityFunctionWrapper(source);
-        if (wrapper == null) return 0;
+        var sampler = getSampler(source);
+        if (sampler == null) return 0;
 
         for (BlockPos.MutableBlockPos offset : BlockPos.spiralAround(BlockPos.ZERO, 400, Direction.EAST, Direction.SOUTH)) {
             int x = origin.getX() + offset.getX() * 64;
@@ -99,7 +86,7 @@ public class TectonicCommand {
 
             boolean allMatch = true;
             for (var target : targets.entrySet()) {
-                if (!target.getValue().isValueInRange(get(registry.getOrThrow(key(target.getKey())), wrapper, pos))) {
+                if (!target.getValue().isValueInRange(get(sampler, target.getKey(), pos))) {
                     allMatch = false;
                 }
             }
@@ -135,25 +122,20 @@ public class TectonicCommand {
     @Expect private static ClickEvent getClickEvent(BlockPos pos);
     @Expect private static HoverEvent getHoverEvent();
 
-    private static DensityFunctionWrapper getDensityFunctionWrapper(CommandSourceStack source) {
+    @Expect private static ToDoubleBiFunction<String, BlockPos> createSampler(ServerLevel level);
+
+    private static ToDoubleBiFunction<String, BlockPos> getSampler(CommandSourceStack source) {
         ServerLevel level = source.getLevel();
 
         if (!Tectonic.CONFIG.getState().general.modEnabled) {
             failure(source, "Tectonic is not currently enabled.");
             return null;
         }
-        if (!(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator generator)) {
+        if (!(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator)) {
             failure(source, "Tectonic generation is not present here.");
             return null;
         }
-        NoiseGeneratorSettings settings = generator.generatorSettings().value();
-        RandomState randomState = RandomState.create(settings, level.registryAccess().lookupOrThrow(Registries.NOISE), level.getSeed());
-        return new DensityFunctionWrapper(
-            level.getSeed(),
-            settings.useLegacyRandomSource(),
-            randomState,
-            ((RandomStateAccessor)(Object)randomState).getRandom()
-        );
+        return createSampler(level);
     }
 
     private static void message(CommandSourceStack source, Component message) {
@@ -164,8 +146,8 @@ public class TectonicCommand {
         source.sendFailure(Component.literal(message).withStyle(ChatFormatting.RED));
     }
 
-    private static double get(Holder<DensityFunction> holder, DensityFunctionWrapper wrapper, BlockPos pos) {
-        double d = holder.value().mapAll(wrapper).compute(SimpleContext.of(pos));
+    private static double get(ToDoubleBiFunction<String, BlockPos> sampler, String name, BlockPos pos) {
+        double d = sampler.applyAsDouble(name, pos);
         return (double) Math.round(d * 1000) / 1000;
     }
 
@@ -195,10 +177,6 @@ public class TectonicCommand {
         MutableComponent name = Component.literal(nameText);
 
         return Component.translatableWithFallback("command.tectonic.region", "Region: %s %s (Erosion %s / Region Selector %s)", icon, name, erosion, regionSelector);
-    }
-
-    private static ResourceKey<DensityFunction> key(String name) {
-        return ResourceKey.create(Registries.DENSITY_FUNCTION, Tectonic.id(name));
     }
 
     private interface LocateTargets {

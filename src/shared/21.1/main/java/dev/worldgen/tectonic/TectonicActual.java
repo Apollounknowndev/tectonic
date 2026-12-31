@@ -1,6 +1,7 @@
 package dev.worldgen.tectonic;
 
-import com.mojang.serialization.MapCodec;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import dev.worldgen.apollib.Apollib;
 import dev.worldgen.apollib.config.ApollibConfigHolder;
 import dev.worldgen.tectonic.config.state.ConfigState;
@@ -10,11 +11,9 @@ import dev.worldgen.tectonic.worldgen.densityfunction.ConfigNoise;
 import dev.worldgen.tectonic.worldgen.densityfunction.Invert;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.levelgen.DensityFunction;
 import net.msrandom.multiplatform.annotations.Actual;
-import net.msrandom.multiplatform.annotations.Expect;
 
-import java.util.function.BiConsumer;
+import java.util.function.Predicate;
 
 public class TectonicActual {
     @Actual
@@ -23,15 +22,15 @@ public class TectonicActual {
     }
 
     @Actual
-    public static boolean canRunCommand(CommandSourceStack stack) {
-        return stack.hasPermission(2);
+    public static Predicate<CommandSourceStack> commandPermission() {
+        return stack -> stack.hasPermission(2);
     }
     
     @Actual
-    public static void registerDensityFunctionTypes(BiConsumer<String, MapCodec<? extends DensityFunction>> consumer) {
-        consumer.accept("config_clamp", ConfigClamp.DATA_CODEC);
-        consumer.accept("config_constant", ConfigConstant.DATA_CODEC);
-        consumer.accept("config_noise", ConfigNoise.DATA_CODEC);
-        consumer.accept("invert", Invert.DATA_CODEC);
+    public static void registerDensityFunctionTypes() {
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, Tectonic.id("config_clamp"), ConfigClamp.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, Tectonic.id("config_constant"), ConfigConstant.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, Tectonic.id("config_noise"), ConfigNoise.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, Tectonic.id("invert"), Invert.DATA_CODEC);
     }
 }

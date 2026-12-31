@@ -1,0 +1,70 @@
+{
+  "type": "minecraft:add",
+  "left": {
+    "type": "minecraft:min",
+    "left": {
+      "type": "minecraft:squeeze",
+      "input": {
+        "type": "minecraft:mul",
+        "left": 0.64,
+        "right": {
+          "type": "minecraft:upscale",
+          "input": {
+            "type": "minecraft:blend_density",
+            "input": {
+              "type": "minecraft:add",
+              "left": 0.1,
+              "right": {
+                "type": "minecraft:mul",
+                "left": "tectonic:__constants/slope_lower",
+                "right": {
+                  "type": "minecraft:add",
+                  "left": -0.1,
+                  "right": {
+                    "type": "minecraft:add",
+                    "left": -1,
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": "tectonic:__constants/slope_upper",
+                      "right": {
+                        "type": "minecraft:add",
+                        "left": 1,
+                        "right": {
+                          "type": "minecraft:min",
+                          "left": "tectonic:base_terrain",
+                          "right": "tectonic:caves"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "x": {
+            "cell_size": 4,
+            "mode": "interpolate_linear"
+          },
+          "y": {
+            "cell_size": 4,
+            "mode": "interpolate_linear"
+          },
+          "z": {
+            "cell_size": 4,
+            "mode": "interpolate_linear"
+          }
+        }
+      }
+    },
+    "right": "tectonic:cave/noodle"
+  },
+  "right": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:min",
+      "left": 0.0002,
+      "right": "tectonic:underground_river/total"
+    },
+    "right": "tectonic:lava_tunnel/total"
+  }
+}

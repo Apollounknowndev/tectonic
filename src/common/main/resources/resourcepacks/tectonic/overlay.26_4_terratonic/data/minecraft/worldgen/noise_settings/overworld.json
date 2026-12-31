@@ -1,0 +1,95 @@
+{
+  "default_fluid": {
+    "id": "minecraft:water",
+    "properties": {
+      "level": "0"
+    }
+  },
+  "disable_mob_generation": false,
+  "legacy_random_source": false,
+  "noise": {
+    "height": 384,
+    "min_y": -64
+  },
+  "noise_router": {
+    "continents": "minecraft:overworld/noise_router/continents",
+    "depth": "minecraft:overworld/noise_router/depth",
+    "erosion": "minecraft:overworld/noise_router/erosion",
+    "final_density": "minecraft:overworld/noise_router/final_density",
+    "ridges": "minecraft:overworld/noise_router/ridges",
+    "temperature": "minecraft:overworld/noise_router/temperature",
+    "vegetation": "minecraft:overworld/noise_router/vegetation",
+    "chunk_surface_level": {
+      "type": "minecraft:upscale",
+      "input": "minecraft:overworld/noise_router/preliminary_surface_level",
+      "x": {
+        "cell_size": 16,
+        "mode": "interpolate_linear"
+      },
+      "y": {
+        "cell_size": 1,
+        "mode": "interpolate_linear"
+      },
+      "z": {
+        "cell_size": 16,
+        "mode": "interpolate_linear"
+      }
+    }
+  },
+  "sea_level": 63,
+  "spawn_target": [
+    {
+      "minecraft:overworld/noise_router/continents": [
+        -0.11,
+        1.0
+      ],
+      "minecraft:overworld/noise_router/erosion": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld/noise_router/vegetation": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld/noise_router/temperature": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld/noise_router/ridges": [
+        -1.0,
+        -0.16
+      ]
+    },
+    {
+      "minecraft:overworld/noise_router/continents": [
+        -0.11,
+        1.0
+      ],
+      "minecraft:overworld/noise_router/erosion": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld/noise_router/vegetation": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld/noise_router/temperature": [
+        -1.0,
+        1.0
+      ],
+      "minecraft:overworld/noise_router/ridges": [
+        0.16,
+        1.0
+      ]
+    }
+  ],
+  "aquifers": {
+    "barrier": "minecraft:overworld/noise_router/barrier",
+    "fluid_level_floodedness": "minecraft:overworld/noise_router/fluid_level_floodedness",
+    "fluid_level_spread": "minecraft:overworld/noise_router/fluid_level_spread",
+    "lava": "minecraft:overworld/noise_router/lava",
+    "surface_level": "minecraft:overworld/noise_router/preliminary_surface_level",
+    "exclusion": -1.0
+  },
+  "material_rule": "minecraft:overworld"
+}

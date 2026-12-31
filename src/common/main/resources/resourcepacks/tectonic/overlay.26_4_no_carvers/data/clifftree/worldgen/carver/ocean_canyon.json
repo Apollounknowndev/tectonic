@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:cave",
+  "probability": 0,
+  "y": {"absolute": 0},
+  "count": 0,
+  "thickness": 0,
+  "room_vertical_radius_multiplier": 0,
+  "horizontal_radius_multiplier": 0,
+  "vertical_radius_multiplier": 0,
+  "floor_level": 0
+}

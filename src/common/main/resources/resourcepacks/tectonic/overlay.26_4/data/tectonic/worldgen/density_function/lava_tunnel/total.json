@@ -1,0 +1,54 @@
+{
+  "type": "minecraft:mul",
+  "left": "tectonic:__constants/lava_tunnels",
+  "right": {
+    "type": "minecraft:min",
+    "left": 0,
+    "right": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "tectonic:__constants/above_bottom_y",
+        "points": [
+          {
+            "location": 6,
+            "derivative": 0,
+            "value": 0
+          },
+          {
+            "location": 12,
+            "derivative": 0,
+            "value": {
+              "coordinate": "tectonic:lava_tunnel/ridges",
+              "points": [
+                {
+                  "location": 0,
+                  "derivative": 1,
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "location": 18,
+            "derivative": 0,
+            "value": {
+              "coordinate": "tectonic:lava_tunnel/ridges",
+              "points": [
+                {
+                  "location": 0,
+                  "derivative": 0.2,
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "location": 24,
+            "derivative": 0,
+            "value": 0
+          }
+        ]
+      }
+    }
+  }
+}

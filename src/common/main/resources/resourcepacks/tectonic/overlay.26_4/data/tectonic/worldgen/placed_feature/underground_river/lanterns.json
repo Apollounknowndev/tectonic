@@ -1,0 +1,110 @@
+{
+  "feature": "tectonic:underground_river/lanterns",
+  "placement": [
+    {
+      "type": "lithostitched:noise_slope",
+      "noise": "tectonic:river_lanterns",
+      "slope": 3,
+      "offset": -2,
+      "xz_scale": 0.17,
+      "y_scale": 0
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "absolute": 64
+      }
+    },
+    {
+      "type": "lithostitched:condition",
+      "condition": {
+        "type": "lithostitched:sample_density",
+        "density_function": "tectonic:underground_river/parameters",
+        "min_inclusive": 1,
+        "max_inclusive": 1
+      }
+    },
+    {
+      "type": "minecraft:environment_scan",
+      "direction_of_search": "up",
+      "max_steps": 30,
+      "target_condition": {
+        "type": "minecraft:has_sturdy_face",
+        "offset": [
+          0,
+          1,
+          0
+        ],
+        "direction": "down"
+      },
+      "allowed_search_condition": {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:air"
+      }
+    },
+    {
+      "type": "minecraft:count",
+      "count": 8
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 0,
+        "max_inclusive": 5
+      },
+      "y": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 0,
+        "max_inclusive": 4
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 0,
+        "max_inclusive": 5
+      }
+    },
+    {
+      "type": "minecraft:offset",
+      "x": {
+        "type": "minecraft:uniform",
+        "min_inclusive": -5,
+        "max_inclusive": 0
+      },
+      "y": {
+        "type": "minecraft:uniform",
+        "min_inclusive": -4,
+        "max_inclusive": 0
+      },
+      "z": {
+        "type": "minecraft:uniform",
+        "min_inclusive": -5,
+        "max_inclusive": 0
+      }
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {
+            "type": "minecraft:has_sturdy_face",
+            "offset": [
+              0,
+              1,
+              0
+            ],
+            "direction": "down"
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        ]
+      }
+    }
+  ]
+}

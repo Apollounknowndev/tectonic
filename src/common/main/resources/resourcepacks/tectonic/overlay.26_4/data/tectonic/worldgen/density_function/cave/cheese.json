@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:clamp",
+  "input": {
+    "type": "minecraft:add",
+    "left": "tectonic:__constants/cave/cheese_additive",
+    "right": {
+      "type": "minecraft:noise",
+      "noise": "minecraft:cave_cheese",
+      "xz_scale": 1,
+      "y_scale": 0.6666666666666666
+    }
+  },
+  "max": 1,
+  "min": -1
+}

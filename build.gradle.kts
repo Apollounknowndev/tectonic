@@ -23,6 +23,8 @@ group = "dev.worldgen.tectonic"
 version = "3.0.25"
 val lithostitchedVersion = "1.6.3"
 val apollibVersion = "1.1.2"
+val apollib264Version = "1.2.6"
+val lithostitched264Version = "2.0.9"
 
 cloche {
     metadata {
@@ -50,7 +52,9 @@ cloche {
             compileOnly("maven.modrinth:apollib:$apollibVersion-fabric-26.1")
             implementation("de.marhali:json5-java:3.0.0")
         }
+    }
 
+    val legacyPlacement = common("shared:legacy") {
         metadata {
             dependencies {
                 dependency {
@@ -62,6 +66,7 @@ cloche {
     }
 
     /*val sharedOld = common("shared:21.1") {
+        dependsOn(legacyPlacement)
         mixins.from(file("src/shared/21.1/main/tectonic.21.1.mixins.json"))
 
         dependencies {
@@ -69,6 +74,7 @@ cloche {
         }
     }*/
     val sharedNew = common("shared:26.1") {
+        dependsOn(legacyPlacement)
         mixins.from(file("src/shared/26.1/main/tectonic.26.1.mixins.json"))
 
         dependencies {
@@ -76,10 +82,18 @@ cloche {
         }
     }
     val sharedBleedingEdge = common("shared:26.2") {
+        dependsOn(legacyPlacement)
         mixins.from(file("src/shared/26.2/main/tectonic.26.2.mixins.json"))
 
         dependencies {
             compileOnly("maven.modrinth:apollib:$apollibVersion-fabric-26.2")
+        }
+    }
+    val shared2641 = common("shared:26.4.1") {
+        mixins.from(file("src/shared/26.4.1/main/tectonic.26.4.1.mixins.json"))
+
+        dependencies {
+            compileOnly("maven.modrinth:apollib:$apollib264Version-fabric-26.4")
         }
     }
 
@@ -183,6 +197,50 @@ cloche {
         }
     }
 
+    fabric("fabric:26.4.1") {
+        dependsOn(shared2641)
+
+        loaderVersion = "0.20.1"
+        minecraftVersion = "26.4.1"
+
+        dependencies {
+            fabricApi("0.170.1")
+            val apollib264 = "maven.modrinth:apollib:$apollib264Version-fabric-26.4"
+            include(apollib264)
+            modImplementation(apollib264)
+            modImplementation("maven.modrinth:lithostitched:$lithostitched264Version-fabric-26.4")
+
+            modImplementation("com.terraformersmc:modmenu:22.0.0-rc.3")
+        }
+
+        includedClient()
+        runs {
+            client()
+            server()
+        }
+
+        metadata {
+            dependencies {
+                dependency {
+                    modId = "minecraft"
+                    version {
+                        start = "26.4.1"
+                        end = "26.4.1"
+                        endExclusive = false
+                    }
+                }
+                require("fabric-api", "0.170.1")
+                require("lithostitched", lithostitched264Version)
+            }
+            entrypoint("main") {
+                value = "dev.worldgen.tectonic.TectonicFabric"
+            }
+            entrypoint("modmenu") {
+                value = "dev.worldgen.tectonic.compat.TectonicModMenuCompat"
+            }
+        }
+    }
+
     /*neoforge("neoforge:21.1") {
         dependsOn(sharedOld)
 
@@ -246,4 +304,46 @@ cloche {
             server()
         }
     }
+
+    neoforge("neoforge:26.4.1") {
+        dependsOn(shared2641)
+
+        loaderVersion = "26.4.1.7-beta"
+        minecraftVersion = "26.4.1"
+
+        dependencies {
+            val apollib264 = "maven.modrinth:apollib:$apollib264Version-neoforge-26.4"
+            legacyClasspath(apollib264)
+            include(apollib264)
+            modImplementation(apollib264)
+            modImplementation("maven.modrinth:lithostitched:$lithostitched264Version-neoforge-26.4")
+        }
+
+        metadata {
+            dependencies {
+                require("lithostitched", lithostitched264Version)
+                require("neoforge", "26.4.1.7-beta")
+                dependency {
+                    modId = "minecraft"
+                    version {
+                        start = "26.4.1"
+                        end = "26.4.1"
+                        endExclusive = false
+                    }
+                }
+            }
+        }
+
+        runs {
+            client()
+            server()
+        }
+    }
+}
+
+// Cloche 0.18 expects Mojang and NeoForm mappings, neither of which exists for this target.
+tasks.withType<net.msrandom.minecraftcodev.remapper.task.LoadMappings>().matching {
+    it.name in setOf("loadFabric2641Mappings", "loadNeoforge2641Mappings")
+}.configureEach {
+    mappings.setFrom(file("mappings/26.4.1.tiny"))
 }

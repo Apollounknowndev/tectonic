@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:cache",
+    "input": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
+        "left": "tectonic:island_selector",
+        "right": "tectonic:noise/raw_islands"
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": "tectonic:continent_selector",
+        "right": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "tectonic:noise/raw_continents",
+            "points": [
+              {
+                "location": 0.05,
+                "derivative": 1,
+                "value": 0.05
+              },
+              {
+                "location": 0.175,
+                "derivative": 1,
+                "value": 0.3
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -43,6 +43,12 @@
         "formats": [107, 999],
         "min_format": 107,
         "max_format": 999
+      },
+      {
+        "directory": "overlay.26_4",
+        "formats": [129, 999],
+        "min_format": 129,
+        "max_format": 999
       }
     ]
   },
@@ -50,8 +56,20 @@
     "entries": [
       {
         "directory": "overlay.no_carvers",
-        "formats": [1, 999],
+        "formats": [1, 128],
         "min_format": 1,
+        "max_format": 128,
+        "neoforge:conditions": [
+          {
+            "type": "tectonic:config",
+            "key": "no_carvers"
+          }
+        ]
+      },
+      {
+        "directory": "overlay.26_4_no_carvers",
+        "formats": [129, 999],
+        "min_format": 129,
         "max_format": 999,
         "neoforge:conditions": [
           {
@@ -74,8 +92,20 @@
       },
       {
         "directory": "overlay.ultrasmooth",
-        "formats": [1, 999],
+        "formats": [1, 128],
         "min_format": 1,
+        "max_format": 128,
+        "neoforge:conditions": [
+          {
+            "type": "tectonic:config",
+            "key": "ultrasmooth"
+          }
+        ]
+      },
+      {
+        "directory": "overlay.26_4_ultrasmooth",
+        "formats": [129, 999],
+        "min_format": 129,
         "max_format": 999,
         "neoforge:conditions": [
           {
@@ -86,8 +116,20 @@
       },
       {
         "directory": "overlay.terratonic",
-        "formats": [1, 999],
+        "formats": [1, 128],
         "min_format": 1,
+        "max_format": 128,
+        "neoforge:conditions": [
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "terralith"
+          }
+        ]
+      },
+      {
+        "directory": "overlay.26_4_terratonic",
+        "formats": [129, 999],
+        "min_format": 129,
         "max_format": 999,
         "neoforge:conditions": [
           {
@@ -98,8 +140,20 @@
       },
       {
         "directory": "overlay.clifftree",
-        "formats": [1, 999],
+        "formats": [1, 128],
         "min_format": 1,
+        "max_format": 128,
+        "neoforge:conditions": [
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "mr_clifftree"
+          }
+        ]
+      },
+      {
+        "directory": "overlay.26_4_clifftree",
+        "formats": [129, 999],
+        "min_format": 129,
         "max_format": 999,
         "neoforge:conditions": [
           {
@@ -115,8 +169,21 @@
       {
         "directory": "overlay.no_carvers",
         "condition": {
-          "condition": "tectonic:config",
-          "key": "no_carvers"
+          "condition": "fabric:and",
+          "values": [
+            {"condition": "fabric:not", "value": {"condition": "tectonic:config", "key": "pack_format_129"}},
+            {"condition": "tectonic:config", "key": "no_carvers"}
+          ]
+        }
+      },
+      {
+        "directory": "overlay.26_4_no_carvers",
+        "condition": {
+          "condition": "fabric:and",
+          "values": [
+            {"condition": "tectonic:config", "key": "pack_format_129"},
+            {"condition": "tectonic:config", "key": "no_carvers"}
+          ]
         }
       },
       {
@@ -129,26 +196,60 @@
       {
         "directory": "overlay.ultrasmooth",
         "condition": {
-          "condition": "tectonic:config",
-          "key": "ultrasmooth"
+          "condition": "fabric:and",
+          "values": [
+            {"condition": "fabric:not", "value": {"condition": "tectonic:config", "key": "pack_format_129"}},
+            {"condition": "tectonic:config", "key": "ultrasmooth"}
+          ]
+        }
+      },
+      {
+        "directory": "overlay.26_4_ultrasmooth",
+        "condition": {
+          "condition": "fabric:and",
+          "values": [
+            {"condition": "tectonic:config", "key": "pack_format_129"},
+            {"condition": "tectonic:config", "key": "ultrasmooth"}
+          ]
         }
       },
       {
         "directory": "overlay.terratonic",
         "condition": {
-          "condition": "fabric:all_mods_loaded",
+          "condition": "fabric:and",
           "values": [
-            "terralith"
+            {"condition": "fabric:not", "value": {"condition": "tectonic:config", "key": "pack_format_129"}},
+            {"condition": "fabric:all_mods_loaded", "values": ["terralith"]}
+          ]
+        }
+      },
+      {
+        "directory": "overlay.26_4_terratonic",
+        "condition": {
+          "condition": "fabric:and",
+          "values": [
+            {"condition": "tectonic:config", "key": "pack_format_129"},
+            {"condition": "fabric:all_mods_loaded", "values": ["terralith"]}
           ]
         }
       },
       {
         "directory": "overlay.clifftree",
         "condition": {
-          "condition": "fabric:any_mods_loaded",
+          "condition": "fabric:and",
           "values": [
-            "mr_clifftree",
-            "clifftree"
+            {"condition": "fabric:not", "value": {"condition": "tectonic:config", "key": "pack_format_129"}},
+            {"condition": "fabric:any_mods_loaded", "values": ["mr_clifftree", "clifftree"]}
+          ]
+        }
+      },
+      {
+        "directory": "overlay.26_4_clifftree",
+        "condition": {
+          "condition": "fabric:and",
+          "values": [
+            {"condition": "tectonic:config", "key": "pack_format_129"},
+            {"condition": "fabric:any_mods_loaded", "values": ["mr_clifftree", "clifftree"]}
           ]
         }
       }

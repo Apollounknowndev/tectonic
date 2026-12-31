@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:add",
+  "left": 0,
+  "right": "tectonic:__constants/noise/temperature"
+}

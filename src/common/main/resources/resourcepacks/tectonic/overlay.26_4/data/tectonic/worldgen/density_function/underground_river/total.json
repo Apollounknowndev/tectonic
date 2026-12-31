@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:upscale",
+  "input": {
+    "type": "minecraft:max",
+    "left": {
+      "type": "minecraft:range_choice",
+      "input": "tectonic:underground_river/pillars",
+      "max_exclusive": 0.03,
+      "min_inclusive": -64,
+      "when_in_range": -64,
+      "when_out_of_range": "tectonic:underground_river/pillars"
+    },
+    "right": {
+      "type": "minecraft:add",
+      "left": "tectonic:underground_river/noise/density_additive",
+      "right": {
+        "type": "minecraft:mul",
+        "left": "tectonic:__constants/underground_rivers",
+        "right": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:mul",
+            "left": "tectonic:underground_river/spline/continents",
+            "right": "tectonic:underground_river/spline/erosion"
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": "tectonic:underground_river/spline/elevation",
+            "right": "tectonic:underground_river/spline/ridge"
+          }
+        }
+      }
+    }
+  },
+  "x": {
+    "cell_size": 4,
+    "mode": "interpolate_linear"
+  },
+  "y": {
+    "cell_size": 8,
+    "mode": "interpolate_linear"
+  },
+  "z": {
+    "cell_size": 4,
+    "mode": "interpolate_linear"
+  }
+}

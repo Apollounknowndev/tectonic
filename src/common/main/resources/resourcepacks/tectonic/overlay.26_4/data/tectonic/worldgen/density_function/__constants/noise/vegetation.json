@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "tectonic:config_noise",
+    "noise": "minecraft:vegetation",
+    "key": "vegetation",
+    "shift_x": "minecraft:shift_x",
+    "shift_z": "minecraft:shift_z"
+  }
+}

@@ -6,6 +6,7 @@ import dev.worldgen.tectonic.config.ConfigHandler;
 import dev.worldgen.tectonic.lithostitched.ConfigLoadPredicate;
 import dev.worldgen.tectonic.lithostitched.SetHeightLimitsModifier;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import dev.worldgen.tectonic.worldgen.placementmodifier.HeightStabilizedCount;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
@@ -26,8 +27,8 @@ public class TectonicFabric implements ModInitializer {
         
         ResourceConditions.register(ConfigResourceCondition.TYPE);
 
-        Tectonic.registerDensityFunctionTypes((name, codec) -> Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id(name), codec));
-        Tectonic.registerPlacementModifierTypes((name, type) -> Registry.register(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, id(name), type));
+        Tectonic.registerDensityFunctionTypes();
+        Registry.register(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, id("height_stabilized_count"), HeightStabilizedCount.TYPE);
         Registry.register(LithostitchedBuiltInRegistries.MODIFIER_TYPE, id("set_height_limits"), SetHeightLimitsModifier.CODEC);
         Registry.register(LithostitchedBuiltInRegistries.LOAD_PREDICATE_TYPE, id("config"), ConfigLoadPredicate.CODEC);
 

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:add",
+  "left": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "tectonic:config_constant",
+      "key": "elevation_boost"
+    },
+    "right": {
+      "type": "minecraft:square",
+      "input": "tectonic:terrain_spline/offset/continents"
+    }
+  },
+  "right": {
+    "type": "tectonic:config_constant",
+    "key": "vertical_scale"
+  }
+}

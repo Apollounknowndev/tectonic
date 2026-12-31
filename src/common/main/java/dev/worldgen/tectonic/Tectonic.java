@@ -1,19 +1,15 @@
 package dev.worldgen.tectonic;
 
-import com.mojang.serialization.MapCodec;
 import dev.worldgen.apollib.config.ApollibConfigHolder;
 import dev.worldgen.tectonic.config.ConfigState;
-import dev.worldgen.tectonic.worldgen.placementmodifier.HeightStabilizedCount;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.levelgen.DensityFunction;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.msrandom.multiplatform.annotations.Expect;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.function.BiConsumer;
+import java.util.function.Predicate;
 
 public class Tectonic {
     public static final String MOD_ID = "tectonic";
@@ -51,15 +47,11 @@ public class Tectonic {
     public static int getBlendingVersion(CompoundTag tag);
 
     @Expect
-    public static boolean canRunCommand(CommandSourceStack stack);
+    public static Predicate<CommandSourceStack> commandPermission();
 
     @Expect
-    public static void registerDensityFunctionTypes(BiConsumer<String, MapCodec<? extends DensityFunction>> consumer);
+    public static void registerDensityFunctionTypes();
     
-    public static void registerPlacementModifierTypes(BiConsumer<String, PlacementModifierType<?>> consumer) {
-        consumer.accept("height_stabilized_count", HeightStabilizedCount.TYPE);
-    }
-
     public static boolean isEnabled() {
         return Tectonic.CONFIG.getState().general.modEnabled;
     }

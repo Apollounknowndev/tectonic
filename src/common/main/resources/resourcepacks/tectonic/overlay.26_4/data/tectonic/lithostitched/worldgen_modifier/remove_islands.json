@@ -1,0 +1,15 @@
+{
+  "predicate": {
+    "type": "tectonic:config",
+    "key": "disable_islands"
+  },
+  "type": "lithostitched:wrap_density_function",
+  "target_function": "tectonic:noise/raw_continents",
+  "wrapper_function": {
+    "type": "minecraft:max",
+    "left": {
+      "type": "lithostitched:wrapped_marker"
+    },
+    "right": -0.49
+  }
+}
